@@ -27,6 +27,10 @@
   font-size: 24px;
   letter-spacing: -0.02em;
 }
+.brand__logo {
+  width: auto;
+  height: 42px;
+}
 .brand__mark {
   width: 36px;
   height: 36px;
