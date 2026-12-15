@@ -9,6 +9,7 @@ export interface NavItem {
 
 /** Navigation du site public (visiteurs). */
 export const visitorNav: NavItem[] = [
+  { label: 'Accueil', href: routes.home, matches: [routes.home] },
   { label: 'Offres', href: routes.offers, matches: [routes.offers] },
   { label: 'Employabilité', href: routes.employability, matches: [routes.employability] },
   { label: 'Communauté', href: routes.community, matches: [routes.community] },
@@ -16,6 +17,7 @@ export const visitorNav: NavItem[] = [
 ];
 
 const sharedSections: NavItem[] = [
+  { label: 'Accueil', href: routes.home, matches: [routes.home] },
   { label: 'Offres', href: routes.offers, matches: [routes.offers] },
   { label: 'Employabilité', href: routes.employability, matches: [routes.employability] },
   { label: 'Communauté', href: routes.community, matches: [routes.community] },
