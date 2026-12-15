@@ -1,0 +1,58 @@
+/* Reset minimal et éléments de base */
+html {
+  overflow-x: clip;
+}
+body {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+a:hover {
+  color: var(--color-primary-dark);
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Cadre commun à toutes les pages */
+.page-frame {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-white);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.container {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 0 40px;
+  box-sizing: border-box;
+}
+@media (max-width: 768px) {
+  .container {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+.text-muted {
+  color: var(--color-muted);
+}

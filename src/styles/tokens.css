@@ -1,0 +1,23 @@
+/* Design tokens JobsInc — couleurs, typographies. Source unique de vérité du design. */
+:root {
+  --color-primary: #ff6a00;
+  --color-primary-dark: #c24d00;
+  --color-primary-ink: #b04400;
+  --color-primary-soft: #fff1e6;
+  --color-primary-border: #ffc9a3;
+
+  --color-ink: #2a2522;
+  --color-ink-soft: #44403c;
+  --color-muted: #5f5750;
+  --color-placeholder: #a8a29e;
+
+  --color-border: #e7e5e4;
+  --color-border-strong: #d6d3d1;
+  --color-surface: #fafaf9;
+  --color-hover: #f5f5f4;
+  --color-white: #fff;
+
+  /* --font-bricolage / --font-dm-sans sont injectées par next/font (voir app/layout.tsx) */
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+}

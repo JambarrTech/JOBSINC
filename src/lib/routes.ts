@@ -1,0 +1,37 @@
+/** Toutes les URL de l'application, au même endroit. */
+export const routes = {
+  home: '/',
+  offers: '/offres',
+  offerDetail: (id: string) => `/offres/${id}`,
+  employability: '/employabilite',
+  community: '/communaute',
+  enterprises: '/entreprises',
+  signup: '/inscription',
+  companyPending: '/inscription/en-attente',
+  login: '/connexion',
+  forgotPassword: '/mot-de-passe-oublie',
+  resetPassword: '/reinitialiser-mot-de-passe',
+  candidate: {
+    dashboard: '/candidat',
+    profile: '/candidat/profil',
+    newPost: '/candidat/nouvelle-publication',
+  },
+  company: {
+    dashboard: '/entreprise',
+    publishOffer: '/entreprise/publier-offre',
+    publishActivity: '/entreprise/publier-activite',
+    newPost: '/entreprise/nouvelle-publication',
+    applications: '/entreprise/candidatures',
+    applicantProfile: '/entreprise/candidatures/profil',
+  },
+  admin: {
+    login: '/admin/connexion',
+    dashboard: '/admin',
+    companies: '/admin/entreprises',
+    companyReview: '/admin/entreprises/dossier',
+    users: '/admin/utilisateurs',
+    listings: '/admin/offres',
+    community: '/admin/communaute',
+    settings: '/admin/parametres',
+  },
+} as const;

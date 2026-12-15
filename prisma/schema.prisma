@@ -1,0 +1,232 @@
+// Schéma de la base JobsInc (PostgreSQL / Neon).
+// Le client est généré dans src/generated/prisma (voir package.json).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CANDIDATE
+  COMPANY
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum CompanyStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum OfferType {
+  EMPLOI
+  STAGE
+  ALTERNANCE
+  FREELANCE
+}
+
+enum OfferStatus {
+  DRAFT
+  PUBLISHED
+  CLOSED
+}
+
+enum ApplicationStatus {
+  SENT
+  REVIEWING
+  INTERVIEW
+  HIRED
+  REJECTED
+}
+
+enum PostCategory {
+  FORUM
+  PROJECT
+  QUESTION
+  HACKATHON
+}
+
+enum PostStatus {
+  PUBLISHED
+  HIDDEN
+}
+
+enum ActivityType {
+  ATELIER
+  FORMATION
+  JOB_DATING
+  HACKATHON
+}
+
+enum ActivityStatus {
+  PUBLISHED
+  CANCELLED
+}
+
+model User {
+  id                  String                @id @default(cuid())
+  email               String                @unique
+  passwordHash        String
+  name                String
+  phone               String?
+  role                Role
+  status              UserStatus            @default(ACTIVE)
+  city                String?
+  headline            String?
+  bio                 String?
+  skills              String[]              @default([])
+  cvUrl               String?
+  company             Company?
+  sessions            Session[]
+  applications        Application[]
+  posts               Post[]
+  activityRegistrations ActivityRegistration[]
+  passwordResetTokens PasswordResetToken[]
+  createdAt           DateTime              @default(now())
+  updatedAt           DateTime              @updatedAt
+
+  @@index([role, status])
+}
+
+model Company {
+  id              String        @id @default(cuid())
+  ownerId         String        @unique
+  owner           User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name            String        @unique
+  ninea           String        @unique
+  rccm            String?
+  sector          String
+  city            String
+  phone           String?
+  description     String?
+  website         String?
+  status          CompanyStatus @default(PENDING)
+  rejectionReason String?
+  verifiedAt      DateTime?
+  offers          Offer[]
+  activities      Activity[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status])
+}
+
+model Offer {
+  id           String          @id @default(cuid())
+  companyId    String
+  company      Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  title        String
+  type         OfferType
+  city         String
+  description  String
+  profile      String
+  conditions   String?
+  salary       String?
+  deadline     DateTime?
+  status       OfferStatus     @default(PUBLISHED)
+  applications Application[]
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  @@index([status, createdAt])
+  @@index([companyId])
+}
+
+model Application {
+  id          String            @id @default(cuid())
+  offerId     String
+  offer       Offer             @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  candidateId String
+  candidate   User              @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  coverLetter String?
+  status      ApplicationStatus @default(SENT)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([offerId, candidateId])
+  @@index([candidateId, status])
+  @@index([offerId, status])
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Post {
+  id        String       @id @default(cuid())
+  authorId  String
+  author    User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  category  PostCategory
+  title     String
+  content   String
+  status    PostStatus   @default(PUBLISHED)
+  reports   Int          @default(0)
+  eventDate DateTime?
+  location  String?
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+
+  @@index([status, createdAt])
+  @@index([authorId])
+}
+
+model Activity {
+  id            String                 @id @default(cuid())
+  companyId     String
+  company       Company                @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  title         String
+  type          ActivityType
+  description   String
+  date          DateTime
+  location      String
+  capacity      Int?
+  status        ActivityStatus         @default(PUBLISHED)
+  registrations ActivityRegistration[]
+  createdAt     DateTime               @default(now())
+  updatedAt     DateTime               @updatedAt
+
+  @@index([status, date])
+  @@index([companyId])
+}
+
+model ActivityRegistration {
+  id         String   @id @default(cuid())
+  activityId String
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([activityId, userId])
+  @@index([userId])
+}

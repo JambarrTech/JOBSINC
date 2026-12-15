@@ -1,0 +1,60 @@
+import Link from 'next/link';
+import { routes } from '@/lib/routes';
+import { Button, Field } from '@/components/ui';
+
+export function CompanyNewPostPage() {
+  return (
+    <>
+      <section className="container" style={{ paddingTop: 32 }}>
+        <div style={{ maxWidth: 720 }}>
+          <Link
+            href={routes.company.dashboard}
+            className="text-muted"
+            style={{ fontWeight: 500, textDecoration: 'underline' }}
+          >
+            Retour
+          </Link>
+          <div style={{ marginTop: 20 }}>
+            <h1 style={{ fontSize: 40, fontWeight: 800 }}>Nouvelle publication</h1>
+            <p className="text-muted" style={{ marginTop: 8, fontSize: 18 }}>
+              Restez dans un cadre pédagogique et professionnel.
+            </p>
+          </div>
+          <div
+            style={{
+              marginTop: 24,
+              border: '1px solid var(--color-border)',
+              borderRadius: 12,
+              padding: 32,
+              boxSizing: 'border-box',
+            }}
+          >
+            <Field label="Catégorie">
+              <select className="input">
+                <option>Forum</option>
+                <option>Projet</option>
+                <option>Question</option>
+                <option>Hackathon</option>
+              </select>
+            </Field>
+            <Field label="Titre">
+              <input className="input" type="text" />
+            </Field>
+            <Field label="Contenu">
+              <textarea
+                className="input"
+                style={{ height: 200, padding: '12px 16px', resize: 'vertical' }}
+              />
+            </Field>
+            <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+              <Button href={routes.community}>Publier</Button>
+              <Button href={routes.company.dashboard} variant="outline">
+                Annuler
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
