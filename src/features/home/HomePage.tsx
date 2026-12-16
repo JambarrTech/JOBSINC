@@ -104,7 +104,7 @@ export async function HomePage() {
             Aucune offre publiée pour le moment. Revenez bientôt.
           </p>
         ) : (
-          <ul className="card-grid">
+          <ul className="offers-scroll" aria-label="Dernières offres">
             {offers.map((item) => (
               <OfferCard
                 key={item.id}
