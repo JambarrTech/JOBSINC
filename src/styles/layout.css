@@ -245,21 +245,15 @@
   gap: 4px;
 }
 .admin-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 0 12px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 22px;
+  padding: 4px 12px;
+  max-width: 100%;
 }
-.admin-brand__mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 6px;
-  background: var(--color-primary);
-  display: grid;
-  place-items: center;
+.admin-brand__logo {
+  display: block;
+  width: min(132px, 100%);
+  height: auto;
 }
 .admin-sidebar__label {
   font-size: 13px;
