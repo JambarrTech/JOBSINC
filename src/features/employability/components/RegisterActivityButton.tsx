@@ -11,11 +11,13 @@ export function RegisterActivityButton({
   isLoggedIn,
   isCandidate,
   alreadyRegistered,
+  isFull = false,
 }: {
   activityId: string;
   isLoggedIn: boolean;
   isCandidate: boolean;
   alreadyRegistered: boolean;
+  isFull?: boolean;
 }) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -27,6 +29,14 @@ export function RegisterActivityButton({
       <span className="text-muted" style={{ fontSize: 14, fontWeight: 600 }}>
         Inscrit(e)
       </span>
+    );
+  }
+
+  if (isFull) {
+    return (
+      <Button type="button" variant="outline" style={{ padding: '8px 16px' }} disabled>
+        Complet
+      </Button>
     );
   }
 

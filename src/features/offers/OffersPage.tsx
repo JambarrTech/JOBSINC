@@ -111,6 +111,8 @@ export async function OffersPage({
                 initials={initialsFor(item.company.name)}
                 postedAgo={relativeTime(item.createdAt)}
                 verified={item.company.status === 'VERIFIED'}
+                createdAt={item.createdAt}
+                isClosed={item.status === 'CLOSED'}
               />
             ))}
           </ul>

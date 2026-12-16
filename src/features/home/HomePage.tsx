@@ -138,6 +138,8 @@ export async function HomePage() {
                 initials={initialsFor(item.company.name)}
                 postedAgo={relativeTime(item.createdAt)}
                 verified={item.company.status === 'VERIFIED'}
+                createdAt={item.createdAt}
+                isClosed={item.status === 'CLOSED'}
                 delay={Math.min(index, 6) * 50}
               />
             ))}

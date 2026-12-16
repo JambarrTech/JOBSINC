@@ -124,7 +124,7 @@ export async function EmployabilityPage({
         <div
           style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 20 }}
           role="group"
-          aria-label="Filtrer par type d’activité"
+          aria-label="Filtrer par type d'activité"
         >
           <Chip
             href={routes.employability}

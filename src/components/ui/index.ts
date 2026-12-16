@@ -2,7 +2,7 @@ export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export type { BadgeTone } from './Badge';
 export { Button } from './Button';
-export { CardsLoading } from './CardsLoading';
+export { CardsLoading, CardSkeleton } from './CardsLoading';
 export { Chip } from './Chip';
 export { CountUp } from './CountUp';
 export { Field } from './Field';
