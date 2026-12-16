@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { Button, Chip, Reveal } from '@/components/ui';
+import { Button, Chip, Reveal, StatCard } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
 import { OfferCard } from '@/features/offers/components/OfferCard';
@@ -25,10 +25,50 @@ export async function HomePage() {
     ]);
 
   const stats = [
-    { value: String(offersCount), label: 'Offres publiées' },
-    { value: String(companiesCount), label: 'Entreprises vérifiées' },
-    { value: String(candidatesCount), label: 'Candidats inscrits' },
-    { value: String(applicationsCount), label: 'Candidatures envoyées' },
+    {
+      value: String(offersCount),
+      label: 'Offres publiées',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          <path d="M3 12h18" />
+        </svg>
+      ),
+    },
+    {
+      value: String(companiesCount),
+      label: 'Entreprises vérifiées',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 21h18" />
+          <path d="M7 21V7l5-3 5 3v14" />
+          <path d="M9 10h.01M12 10h.01M15 10h.01M9 14h.01M12 14h.01M15 14h.01" />
+        </svg>
+      ),
+    },
+    {
+      value: String(candidatesCount),
+      label: 'Candidats inscrits',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
+    },
+    {
+      value: String(applicationsCount),
+      label: 'Candidatures envoyées',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22 2 11 13" />
+          <path d="M22 2 15 22 11 13 2 9z" />
+        </svg>
+      ),
+    },
   ];
 
   return (
@@ -238,39 +278,16 @@ export async function HomePage() {
         </div>
       </section>
 
-      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
-        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>JobsInc en chiffres</h2>
-        <p
-          style={{
-            marginTop: 12,
-            fontSize: 'clamp(15px, 2.5vw, 18px)',
-            color: 'var(--color-muted)',
-          }}
-        >
-          Une plateforme qui grandit avec la communauté emploi au Sénégal.
-        </p>
-        <div
-          style={{
-            marginTop: 24,
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%, 180px),1fr))',
-            gap: 16,
-          }}
-        >
+      <section className="container section-block" aria-labelledby="chiffres-title">
+        <div className="section-block__heading">
+          <h2 id="chiffres-title" className="section-block__title">JobsInc en chiffres</h2>
+          <p className="section-block__subtitle">
+            Une plateforme qui grandit avec la communauté emploi au Sénégal.
+          </p>
+        </div>
+        <div className="stats-grid">
           {stats.map((stat) => (
-            <div key={stat.label} className="card" style={{ gap: 8, padding: 24 }}>
-              <p
-                style={{
-                  fontSize: 'clamp(28px, 5vw, 40px)',
-                  fontWeight: 800,
-                  color: 'var(--color-primary-dark)',
-                  lineHeight: 1,
-                }}
-              >
-                {stat.value}
-              </p>
-              <p style={{ fontWeight: 600 }}>{stat.label}</p>
-            </div>
+            <StatCard key={stat.label} value={stat.value} label={stat.label} icon={stat.icon} />
           ))}
         </div>
       </section>

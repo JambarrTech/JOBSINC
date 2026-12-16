@@ -12,6 +12,8 @@ export { Monogram } from './Monogram';
 export { PageTransition } from './PageTransition';
 export { Pill } from './Pill';
 export { Reveal } from './Reveal';
+export { StatCard } from './StatCard';
+export type { StatCardProps } from './StatCard';
 export { Toast, ToastViewport } from './Toast';
 export type { ToastTone } from './Toast';
 export { VerifiedBadge } from './VerifiedBadge';
