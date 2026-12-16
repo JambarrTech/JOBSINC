@@ -6,7 +6,7 @@ import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
 import { OfferCard } from '@/features/offers/components/OfferCard';
 import { StepItem } from '@/features/home/components/StepItem';
-import { candidateSteps, companySteps, faqs, highlights } from '@/data/home';
+import { candidateSteps, companySteps, faqs, highlights, partners } from '@/data/home';
 import { initialsFor, offerTypeLabels, relativeTime } from '@/lib/format';
 
 export async function HomePage() {
@@ -211,6 +211,40 @@ export async function HomePage() {
             </p>
           </div>
           <Button href={routes.signup}>Créer le compte entreprise</Button>
+        </div>
+      </section>
+
+      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
+          Ils nous font confiance
+        </h2>
+        <p
+          style={{
+            marginTop: 12,
+            fontSize: 'clamp(15px, 2.5vw, 18px)',
+            color: 'var(--color-muted)',
+          }}
+        >
+          Des entreprises et structures qui accompagnent l&apos;emploi des talents au Sénégal.
+        </p>
+        <div className="partners-marquee" aria-label="Partenaires">
+          <div className="partners-track">
+            {[...partners, ...partners].map((partner, index) => (
+              <article
+                key={`${partner.name}-${index}`}
+                className="partner-card"
+                aria-hidden={index >= partners.length}
+              >
+                <span className="partner-card__mark" aria-hidden="true">
+                  {initialsFor(partner.name)}
+                </span>
+                <div>
+                  <p className="partner-card__name">{partner.name}</p>
+                  <p className="partner-card__sector">{partner.sector}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
     </>
