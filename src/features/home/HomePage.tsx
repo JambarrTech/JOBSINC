@@ -10,12 +10,26 @@ import { candidateSteps, companySteps, faqs, highlights, partners } from '@/data
 import { initialsFor, offerTypeLabels, relativeTime } from '@/lib/format';
 
 export async function HomePage() {
-  const offers = await db().offer.findMany({
-    where: { status: 'PUBLISHED' },
-    include: { company: { select: { name: true, status: true } } },
-    orderBy: { createdAt: 'desc' },
-    take: 6,
-  });
+  const [offers, offersCount, companiesCount, candidatesCount, applicationsCount] =
+    await Promise.all([
+      db().offer.findMany({
+        where: { status: 'PUBLISHED' },
+        include: { company: { select: { name: true, status: true } } },
+        orderBy: { createdAt: 'desc' },
+        take: 6,
+      }),
+      db().offer.count({ where: { status: 'PUBLISHED' } }),
+      db().company.count({ where: { status: 'VERIFIED' } }),
+      db().user.count({ where: { role: 'CANDIDATE', status: 'ACTIVE' } }),
+      db().application.count(),
+    ]);
+
+  const stats = [
+    { value: String(offersCount), label: 'Offres publiées' },
+    { value: String(companiesCount), label: 'Entreprises vérifiées' },
+    { value: String(candidatesCount), label: 'Candidats inscrits' },
+    { value: String(applicationsCount), label: 'Candidatures envoyées' },
+  ];
 
   return (
     <>
@@ -211,6 +225,43 @@ export async function HomePage() {
             </p>
           </div>
           <Button href={routes.signup}>Créer le compte entreprise</Button>
+        </div>
+      </section>
+
+      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>JobsInc en chiffres</h2>
+        <p
+          style={{
+            marginTop: 12,
+            fontSize: 'clamp(15px, 2.5vw, 18px)',
+            color: 'var(--color-muted)',
+          }}
+        >
+          Une plateforme qui grandit avec la communauté emploi au Sénégal.
+        </p>
+        <div
+          style={{
+            marginTop: 24,
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%, 180px),1fr))',
+            gap: 16,
+          }}
+        >
+          {stats.map((stat) => (
+            <div key={stat.label} className="card" style={{ gap: 8, padding: 24 }}>
+              <p
+                style={{
+                  fontSize: 'clamp(28px, 5vw, 40px)',
+                  fontWeight: 800,
+                  color: 'var(--color-primary-dark)',
+                  lineHeight: 1,
+                }}
+              >
+                {stat.value}
+              </p>
+              <p style={{ fontWeight: 600 }}>{stat.label}</p>
+            </div>
+          ))}
         </div>
       </section>
 

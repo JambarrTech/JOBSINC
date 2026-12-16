@@ -3,6 +3,8 @@ import { ApplicationsPage } from '@/features/company/ApplicationsPage';
 
 export const metadata: Metadata = { title: 'Candidatures' };
 
-export default async function Page() {
-  return <ApplicationsPage />;
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function Page({ searchParams }: { searchParams: SearchParams }) {
+  return <ApplicationsPage searchParams={searchParams} />;
 }

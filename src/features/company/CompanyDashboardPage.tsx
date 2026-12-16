@@ -1,14 +1,13 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { getSession } from '@/lib/auth/session';
+import { requireUser } from '@/lib/auth/session';
 import { Button } from '@/components/ui';
 import { CompanyOfferItem } from '@/features/company/components/CompanyOfferItem';
 import { formatDate, initialsFor, offerTypeLabels } from '@/lib/format';
 
 export async function CompanyDashboardPage() {
-  const user = await getSession();
-  if (!user) return null;
+  const user = await requireUser(['COMPANY']);
 
   const company = await db().company.findUnique({
     where: { ownerId: user.id },
@@ -120,11 +119,11 @@ export async function CompanyDashboardPage() {
                   key={offer.id}
                   id={offer.id}
                   title={offer.title}
-                  initial={initialsFor(company.name).slice(0, 1)}
+                  initial={initialsFor(offer.title)}
                   meta={`${offerTypeLabels[offer.type] ?? offer.type} · ${offer.city}`}
-                  applicantsLabel={`${offer._count.applications} candidature${offer._count.applications > 1 ? 's' : ''}`}
                   statusLabel={statusLabel(offer.status)}
                   tone={statusTone(offer.status)}
+                  applicantsLabel={`${offer._count.applications} candidature${offer._count.applications > 1 ? 's' : ''}`}
                 />
               ))}
             </ul>
@@ -152,77 +151,92 @@ export async function CompanyDashboardPage() {
                 <li
                   key={app.id}
                   className="card"
-                  style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 16 }}
+                  style={{ flexDirection: 'row', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}
                 >
-                  <div
+                  <span
+                    aria-hidden="true"
                     style={{
-                      width: 40,
-                      height: 40,
+                      width: 42,
+                      height: 42,
                       borderRadius: 999,
-                      background: 'var(--color-hover)',
+                      background: 'var(--color-primary-soft)',
+                      color: 'var(--color-primary-ink)',
                       display: 'grid',
                       placeItems: 'center',
                       fontWeight: 700,
+                      flexShrink: 0,
                     }}
-                    aria-hidden="true"
                   >
                     {initialsFor(app.candidate.name)}
-                  </div>
-                  <div style={{ flex: '1 1 240px', minWidth: 0 }}>
-                    <h3 style={{ fontSize: 18, fontWeight: 700, lineHeight: 1.3 }}>
-                      {app.candidate.name}
-                    </h3>
-                    <p className="text-muted" style={{ fontSize: 14, marginTop: 2 }}>
+                  </span>
+                  <div style={{ flex: '1 1 220px', minWidth: 0 }}>
+                    <p style={{ fontWeight: 700 }}>{app.candidate.name}</p>
+                    <p className="text-muted" style={{ fontSize: 14 }}>
                       {app.offer.title}
                       {app.candidate.headline ? ` · ${app.candidate.headline}` : ''}
                     </p>
                   </div>
-                  <Button
-                    href={routes.company.applications}
-                    variant="outline"
-                    style={{ padding: '8px 16px' }}
+                  <Link
+                    href={{
+                      pathname: routes.company.applicantProfile,
+                      query: { id: app.id },
+                    }}
+                    style={{
+                      fontWeight: 600,
+                      color: 'var(--color-primary-dark)',
+                      textDecoration: 'underline',
+                      textUnderlineOffset: 4,
+                    }}
                   >
-                    Voir
-                  </Button>
+                    Voir le profil
+                  </Link>
                 </li>
               ))}
             </ul>
           )}
+          <div style={{ marginTop: 16 }}>
+            <Link
+              href={routes.company.applications}
+              style={{
+                fontWeight: 600,
+                color: 'var(--color-primary-dark)',
+                textDecoration: 'underline',
+                textUnderlineOffset: 4,
+              }}
+            >
+              Voir toutes les candidatures
+            </Link>
+          </div>
         </div>
-        <aside
-          style={{
-            flex: '1 1 300px',
-            maxWidth: 380,
-            border: '1px solid var(--color-border)',
-            borderRadius: 12,
-            padding: 24,
-            boxSizing: 'border-box',
-          }}
-        >
-          <h3 style={{ fontSize: 20, fontWeight: 700 }}>Mes activités</h3>
+
+        <aside style={{ flex: '1 1 280px', minWidth: 0 }}>
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>
+            Mes activités
+          </h2>
           {company.activities.length === 0 ? (
-            <p className="text-muted" style={{ marginTop: 12, fontSize: 14 }}>
-              Aucune activité.
+            <p className="text-muted" style={{ marginTop: 16 }}>
+              Aucune activité planifiée.
             </p>
           ) : (
-            company.activities.map((a) => (
-              <div key={a.id} style={{ marginTop: 12 }}>
-                <Link href={routes.employability} style={{ display: 'block', fontWeight: 600 }}>
-                  {a.title}
-                </Link>
-                <p className="text-muted" style={{ fontSize: 14 }}>
-                  {formatDate(a.date)} · {a.location}
-                </p>
-              </div>
-            ))
+            <ul
+              style={{
+                listStyle: 'none',
+                margin: '16px 0 0',
+                padding: 0,
+                display: 'grid',
+                gap: 12,
+              }}
+            >
+              {company.activities.map((activity) => (
+                <li key={activity.id} className="card" style={{ gap: 6 }}>
+                  <p style={{ fontWeight: 700 }}>{activity.title}</p>
+                  <p className="text-muted" style={{ fontSize: 14 }}>
+                    {formatDate(activity.date)} · {activity.location}
+                  </p>
+                </li>
+              ))}
+            </ul>
           )}
-          <Button
-            href={routes.company.publishActivity}
-            variant="outline"
-            style={{ marginTop: 24, width: '100%' }}
-          >
-            Publier une activité
-          </Button>
         </aside>
       </section>
     </>

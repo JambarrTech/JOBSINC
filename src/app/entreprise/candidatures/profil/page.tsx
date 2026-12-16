@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
 import { ApplicantProfilePage } from '@/features/company/ApplicantProfilePage';
 
-export const metadata: Metadata = { title: 'Profil d’un candidat' };
+export const metadata: Metadata = { title: "Profil d'un candidat" };
 
-export default function Page() {
-  return <ApplicantProfilePage />;
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function Page({ searchParams }: { searchParams: SearchParams }) {
+  return <ApplicantProfilePage searchParams={searchParams} />;
 }

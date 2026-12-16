@@ -1,18 +1,16 @@
 import { db } from '@/lib/db';
-import { requireApiSession } from '@/lib/auth/guards';
+import { requireVerifiedCompany } from '@/lib/auth/guards';
 import { ApiError, json, parseBody, runApi } from '@/lib/api/http';
 import { applicationUpdateSchema } from '@/lib/validation/schemas';
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
   return runApi(request, async () => {
     const { id } = await params;
-    const user = await requireApiSession(['COMPANY']);
+    const { companyId } = await requireVerifiedCompany();
     const data = await parseBody(request, applicationUpdateSchema);
 
-    if (!user.company) throw new ApiError(403, 'Profil entreprise incomplet.');
-
     const application = await db().application.findFirst({
-      where: { id, offer: { companyId: user.company.id } },
+      where: { id, offer: { companyId } },
       include: { offer: { select: { title: true } } },
     });
 
