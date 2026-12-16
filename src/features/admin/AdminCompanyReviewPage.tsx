@@ -1,9 +1,33 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { routes } from '@/lib/routes';
-import { Badge, Button, Field } from '@/components/ui';
+import { db } from '@/lib/db';
+import { Badge, Button } from '@/components/ui';
 import { DossierField } from '@/features/admin/components/DossierField';
-import { companyDossier } from '@/data/admin-company-review';
+import { AdminCompanyActions } from '@/features/admin/components/AdminCompanyActions';
+import { companyStatusLabels, companyStatusTones, formatDate } from '@/lib/format';
 
-export function AdminCompanyReviewPage() {
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+function asString(value: string | string[] | undefined): string {
+  return typeof value === 'string' ? value : '';
+}
+
+export async function AdminCompanyReviewPage({ searchParams }: { searchParams?: SearchParams }) {
+  const params = (await searchParams) ?? {};
+  const id = asString(params.id).trim();
+  if (!id) notFound();
+
+  const company = await db().company.findUnique({
+    where: { id },
+    include: {
+      owner: { select: { name: true, email: true, phone: true, createdAt: true } },
+      _count: { select: { offers: true, activities: true } },
+    },
+  });
+
+  if (!company) notFound();
+
   return (
     <>
       <div
@@ -16,18 +40,21 @@ export function AdminCompanyReviewPage() {
         }}
       >
         <div>
-          <h1 style={{ fontSize: 32, fontWeight: 800 }}>Sahel Énergie</h1>
+          <h1 style={{ fontSize: 32, fontWeight: 800 }}>{company.name}</h1>
           <p className="text-muted" style={{ marginTop: 4 }}>
-            Dossier d’inscription
+            Dossier d&apos;inscription
           </p>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          <Badge tone="soft">En attente</Badge>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+          <Badge tone={companyStatusTones[company.status] ?? 'neutral'}>
+            {companyStatusLabels[company.status] ?? company.status}
+          </Badge>
           <Button href={routes.admin.companies} variant="outline">
             Retour à la liste
           </Button>
         </div>
       </div>
+
       <div
         style={{
           marginTop: 24,
@@ -39,79 +66,46 @@ export function AdminCompanyReviewPage() {
       >
         <div className="card" style={{ flex: '2 1 420px' }}>
           <h3 style={{ fontSize: 20, fontWeight: 700 }}>Informations transmises</h3>
-          <div
-            style={{
-              marginTop: 12,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))',
-              columnGap: 24,
-            }}
-          >
-            {companyDossier.map((item) => (
-              <DossierField key={item.label} {...item} />
-            ))}
+          <div style={{ marginTop: 8 }}>
+            <DossierField label="Raison sociale" value={company.name} />
+            <DossierField label="NINEA" value={company.ninea ?? ''} />
+            <DossierField label="RCCM" value={company.rccm ?? 'Non renseigné'} />
+            <DossierField label="Secteur d'activité" value={company.sector ?? ''} />
+            <DossierField label="Ville" value={company.city ?? ''} />
+            <DossierField label="Description" value={company.description ?? 'Non renseignée'} />
+            <DossierField label="Date d'inscription" value={formatDate(company.createdAt)} />
           </div>
         </div>
-        <div className="card" style={{ flex: '1 1 320px' }}>
-          <h3 style={{ fontSize: 20, fontWeight: 700 }}>Vérification</h3>
-          <div style={{ marginTop: 8 }}>
-            <label
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                minHeight: 44,
-                fontWeight: 500,
-              }}
-            >
-              <input
-                style={{ width: 20, height: 20, accentColor: 'var(--color-primary)' }}
-                type="checkbox"
+
+        <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', gap: 20 }}>
+          <div className="card">
+            <h3 style={{ fontSize: 20, fontWeight: 700 }}>Contact</h3>
+            <div style={{ marginTop: 8 }}>
+              <DossierField label="Nom du contact" value={company.owner.name} />
+              <DossierField label="E-mail" value={company.owner.email} />
+              <DossierField
+                label="Téléphone"
+                value={company.owner.phone ?? company.phone ?? 'Non renseigné'}
               />
-              NINEA vérifié
-            </label>
-            <label
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                minHeight: 44,
-                fontWeight: 500,
-              }}
-            >
-              <input
-                style={{ width: 20, height: 20, accentColor: 'var(--color-primary)' }}
-                type="checkbox"
-              />
-              RCCM vérifié
-            </label>
-            <label
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
-                minHeight: 44,
-                fontWeight: 500,
-              }}
-            >
-              <input
-                style={{ width: 20, height: 20, accentColor: 'var(--color-primary)' }}
-                type="checkbox"
-              />
-              Coordonnées vérifiées
-            </label>
+              <DossierField label="Compte créé le" value={formatDate(company.owner.createdAt)} />
+            </div>
           </div>
-          <Field label="Motif en cas de refus">
-            <textarea
-              className="input"
-              style={{ height: 100, padding: '12px 16px', resize: 'vertical' }}
-            />
-          </Field>
-          <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-            <Button href={routes.admin.companies}>Valider l’entreprise</Button>
-            <Button href={routes.admin.companies} variant="outline">
-              Refuser
-            </Button>
+
+          <div className="card">
+            <h3 style={{ fontSize: 20, fontWeight: 700 }}>Activité sur la plateforme</h3>
+            <div style={{ marginTop: 8 }}>
+              <DossierField label="Offres publiées" value={String(company._count.offers)} />
+              <DossierField label="Activités publiées" value={String(company._count.activities)} />
+            </div>
+            <AdminCompanyActions companyId={company.id} currentStatus={company.status} />
+            <div style={{ marginTop: 12 }}>
+              <Link
+                href={routes.admin.companies}
+                style={{ fontWeight: 600, textDecoration: 'underline' }}
+              >
+                Ouvrir la liste des entreprises
+              </Link>
+            </div>
           </div>
         </div>
       </div>

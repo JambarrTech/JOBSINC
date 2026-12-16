@@ -94,7 +94,14 @@ export async function AdminCompaniesPage({
             ) : (
               companies.map((c) => (
                 <tr key={c.id}>
-                  <td style={{ fontWeight: 600 }}>{c.name}</td>
+                  <td style={{ fontWeight: 600 }}>
+                    <Link
+                      href={{ pathname: routes.admin.companyReview, query: { id: c.id } }}
+                      style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}
+                    >
+                      {c.name}
+                    </Link>
+                  </td>
                   <td>{c.ninea}</td>
                   <td>{c.rccm ?? '—'}</td>
                   <td>{formatDate(c.createdAt)}</td>

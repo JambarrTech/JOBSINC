@@ -19,6 +19,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         rejectionReason: data.status === 'REJECTED' ? (data.reason ?? null) : null,
         verifiedAt: data.status === 'VERIFIED' ? new Date() : null,
       },
+      select: { id: true, status: true, rejectionReason: true, verifiedAt: true },
     });
 
     return json({ company: updated });
