@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Avatar, Button } from '@/components/ui';
 import { LogoutButton } from '@/components/auth/LogoutButton';
 import { candidateNav, companyNav, isActivePath, visitorNav } from '@/lib/navigation';
@@ -26,6 +26,7 @@ export function SiteHeader({
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [canStick, setCanStick] = useState(false);
+  const rootRef = useRef<HTMLElement | null>(null);
   const menuOpen = openPath === pathname;
 
   // S'assurer que les rôles admin ne s'affichent pas dans l'en-tête public
@@ -37,9 +38,19 @@ export function SiteHeader({
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpenPath(null);
     };
+    const closeOnOutside = (event: MouseEvent | TouchEvent) => {
+      const root = rootRef.current;
+      if (root && !root.contains(event.target as Node)) setOpenPath(null);
+    };
 
     window.addEventListener('keydown', closeOnEscape);
-    return () => window.removeEventListener('keydown', closeOnEscape);
+    document.addEventListener('mousedown', closeOnOutside);
+    document.addEventListener('touchstart', closeOnOutside);
+    return () => {
+      window.removeEventListener('keydown', closeOnEscape);
+      document.removeEventListener('mousedown', closeOnOutside);
+      document.removeEventListener('touchstart', closeOnOutside);
+    };
   }, [menuOpen]);
 
   // Le header ne se fixe que si la page est réellement défilable.
@@ -61,7 +72,7 @@ export function SiteHeader({
   }, [pathname]);
 
   return (
-    <header className={`site-header${canStick ? ' is-sticky' : ''}`}>
+    <header ref={rootRef} className={`site-header${canStick ? ' is-sticky' : ''}`}>
       <div className="container site-header__inner">
         <Brand />
 
@@ -74,6 +85,7 @@ export function SiteHeader({
           onClick={() => setOpenPath(menuOpen ? null : pathname)}
         >
           <svg
+            className={`menu-icon${menuOpen ? ' is-open' : ''}`}
             width="22"
             height="22"
             viewBox="0 0 24 24"
@@ -89,7 +101,7 @@ export function SiteHeader({
 
         <div className={`site-header__menu${menuOpen ? ' is-open' : ''}`} id="site-menu">
           <nav className="site-nav" aria-label="Navigation principale">
-            {NAV[variant].map((item) => {
+            {NAV[variant].map((item, index) => {
               const current = item.matches.some((prefix) => isActivePath(pathname, prefix));
               return (
                 <Link
@@ -97,6 +109,7 @@ export function SiteHeader({
                   href={item.href}
                   className="nav-link"
                   aria-current={current ? 'page' : undefined}
+                  style={{ animationDelay: `${index * 50}ms` }}
                   onClick={() => setOpenPath(null)}
                 >
                   {item.label}

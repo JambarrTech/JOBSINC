@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { SessionUser } from '@/lib/auth/types';
 import type { AdminCounts } from '@/lib/navigation';
+import { PageTransition } from '@/components/ui';
 import { AdminSidebar } from './AdminSidebar';
 import { AdminTopbar } from './AdminTopbar';
 import { PageFrame } from './PageFrame';
@@ -20,7 +21,9 @@ export function VisitorShell({
   return (
     <PageFrame>
       <SiteHeader variant="visitor" user={user} />
-      <main>{children}</main>
+      <PageTransition>
+        <main>{children}</main>
+      </PageTransition>
       <SiteFooter offset={footerOffset} />
     </PageFrame>
   );
@@ -39,7 +42,9 @@ export function AccountShell({
   return (
     <PageFrame>
       <SiteHeader variant={variant} user={user} />
-      <main>{children}</main>
+      <PageTransition>
+        <main>{children}</main>
+      </PageTransition>
       <SiteFooter />
     </PageFrame>
   );
@@ -61,7 +66,9 @@ export function AdminShell({
         <AdminSidebar counts={counts} />
         <div className="admin-main">
           <AdminTopbar user={user} />
-          <main className="admin-content">{children}</main>
+          <PageTransition>
+            <main className="admin-content">{children}</main>
+          </PageTransition>
         </div>
       </div>
     </PageFrame>

@@ -65,7 +65,10 @@ export function ApplyForm({ offerId }: { offerId: string }) {
       </Field>
       {error && <FormFeedback tone="error">{error}</FormFeedback>}
       <Button type="submit" style={{ width: '100%', marginTop: 16 }} disabled={loading}>
-        {loading ? 'Envoi…' : 'Postuler à cette offre'}
+        <>
+          {loading ? <span className="btn__spinner" aria-hidden="true" /> : null}
+          {loading ? 'Envoi...' : 'Postuler à cette offre'}
+        </>
       </Button>
       <p className="text-muted" style={{ marginTop: 10, fontSize: 13 }}>
         Votre profil et votre CV enregistré seront transmis à l’entreprise.

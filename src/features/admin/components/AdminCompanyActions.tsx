@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Button } from '@/components/ui';
+import { Button, Toast, ToastViewport } from '@/components/ui';
 
 export function AdminCompanyActions({
   companyId,
@@ -14,10 +14,12 @@ export function AdminCompanyActions({
   const router = useRouter();
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ message: string; tone: 'success' | 'error' } | null>(null);
 
   async function setStatus(status: 'VERIFIED' | 'REJECTED' | 'PENDING') {
     setLoading(status);
     setError(null);
+    setToast(null);
     try {
       const res = await fetch(`/api/admin/companies/${companyId}`, {
         method: 'PATCH',
@@ -26,12 +28,22 @@ export function AdminCompanyActions({
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setError(data.error ?? 'Action impossible.');
+        const message = data.error ?? 'Action impossible.';
+        setError(message);
+        setToast({ message, tone: 'error' });
         return;
       }
+      const messages = {
+        VERIFIED: 'Entreprise validée.',
+        REJECTED: 'Entreprise refusée.',
+        PENDING: 'Entreprise remise en attente.',
+      };
+      setToast({ message: messages[status], tone: 'success' });
       router.refresh();
     } catch {
-      setError('Erreur réseau.');
+      const message = 'Erreur réseau.';
+      setError(message);
+      setToast({ message, tone: 'error' });
     } finally {
       setLoading(null);
     }
@@ -68,6 +80,11 @@ export function AdminCompanyActions({
       </div>
       {error ? (
         <p style={{ color: 'var(--color-danger, #b42318)', fontSize: 14 }}>{error}</p>
+      ) : null}
+      {toast ? (
+        <ToastViewport>
+          <Toast message={toast.message} tone={toast.tone} />
+        </ToastViewport>
       ) : null}
     </div>
   );

@@ -156,7 +156,10 @@ export function PublishOfferForm() {
           {error && <FormFeedback tone="error">{error}</FormFeedback>}
           <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Publicationâ€¦' : "Publier l'offre"}
+              <>
+                {loading ? <span className="btn__spinner" aria-hidden="true" /> : null}
+                {loading ? 'Publication...' : "Publier l'offre"}
+              </>
             </Button>
             <Button href={routes.company.dashboard} variant="outline">
               Annuler

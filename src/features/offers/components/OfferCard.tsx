@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
-import { Button, Monogram, Pill, VerifiedBadge } from '@/components/ui';
+import { Button, FavoriteButton, Monogram, Pill, Reveal, VerifiedBadge } from '@/components/ui';
 
 export interface OfferCardData {
   id: string;
@@ -12,6 +12,7 @@ export interface OfferCardData {
   initials: string;
   postedAgo: string;
   verified?: boolean;
+  delay?: number;
 }
 
 export function OfferCard({
@@ -24,11 +25,12 @@ export function OfferCard({
   type,
   typeLabel,
   verified = false,
+  delay = 0,
 }: OfferCardData) {
   const label = typeLabel ?? type;
   const href = routes.offerDetail(id);
   return (
-    <li className="card">
+    <Reveal as="li" className="card card-hover" delay={delay}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <Monogram aria-hidden="true">{initials}</Monogram>
         <div style={{ minWidth: 0 }}>
@@ -46,13 +48,16 @@ export function OfferCard({
         <Pill>{label}</Pill>
       </div>
       <div className="card__footer">
-        <span className="text-muted" style={{ fontSize: 14 }}>
-          {postedAgo}
-        </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <FavoriteButton offerId={id} />
+          <span className="text-muted" style={{ fontSize: 14 }}>
+            {postedAgo}
+          </span>
+        </div>
         <Button href={href} variant="outline" style={{ padding: '8px 16px' }}>
           Voir l&apos;offre
         </Button>
       </div>
-    </li>
+    </Reveal>
   );
 }

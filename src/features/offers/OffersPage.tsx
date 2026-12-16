@@ -55,7 +55,7 @@ export async function OffersPage({
           style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 8 }}
         >
           <input
-            className="input"
+            className="input input-search-animated"
             style={{ flex: '2 1 260px' }}
             placeholder="Métier ou entreprise"
             aria-label="Métier ou entreprise"
@@ -63,7 +63,7 @@ export async function OffersPage({
             defaultValue={q}
           />
           <input
-            className="input"
+            className="input input-search-animated"
             placeholder="Ville"
             aria-label="Ville"
             name="city"
@@ -98,9 +98,10 @@ export async function OffersPage({
           </div>
         ) : (
           <ul className="card-grid" style={{ marginTop: 8 }}>
-            {offers.map((item) => (
+            {offers.map((item, index) => (
               <OfferCard
                 key={item.id}
+                delay={Math.min(index, 8) * 50}
                 id={item.id}
                 title={item.title}
                 type={item.type}

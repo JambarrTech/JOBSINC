@@ -29,6 +29,7 @@ export function CandidateSignupForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -51,13 +52,20 @@ export function CandidateSignupForm() {
         return;
       }
 
-      router.push(data?.redirectTo ?? '/candidat');
-      router.refresh();
+      setSuccess(true);
+      window.setTimeout(() => {
+        router.push(data?.redirectTo ?? '/candidat');
+        router.refresh();
+      }, 650);
     } catch {
       setError('Le serveur est injoignable. Réessayez dans un instant.');
     } finally {
       setLoading(false);
     }
+  }
+
+  if (success) {
+    return <FormFeedback tone="success">Compte créé. Redirection en cours...</FormFeedback>;
   }
 
   return (
@@ -124,6 +132,7 @@ export function CompanySignupForm() {
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -152,13 +161,20 @@ export function CompanySignupForm() {
         return;
       }
 
-      router.push(data?.redirectTo ?? '/inscription/en-attente');
-      router.refresh();
+      setSuccess(true);
+      window.setTimeout(() => {
+        router.push(data?.redirectTo ?? '/inscription/en-attente');
+        router.refresh();
+      }, 650);
     } catch {
       setError('Le serveur est injoignable. Réessayez dans un instant.');
     } finally {
       setLoading(false);
     }
+  }
+
+  if (success) {
+    return <FormFeedback tone="success">Compte créé. Redirection en cours...</FormFeedback>;
   }
 
   return (

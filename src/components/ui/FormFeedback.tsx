@@ -14,6 +14,7 @@ export function FormFeedback({
   return (
     <p
       role={error ? 'alert' : 'status'}
+      className="form-feedback-animate"
       style={{
         marginTop: 16,
         padding: '10px 12px',

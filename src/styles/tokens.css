@@ -21,3 +21,14 @@
   --font-display: var(--font-bricolage), sans-serif;
   --font-body: var(--font-dm-sans), sans-serif;
 }
+
+/* Motion */
+:root {
+  --motion-fast: 150ms;
+  --motion-base: 200ms;
+  --motion-medium: 300ms;
+  --motion-slow: 500ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --stagger: 50ms;
+}

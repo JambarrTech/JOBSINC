@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { Badge } from '@/components/ui';
+import { Badge, CountUp } from '@/components/ui';
 import { companyStatusLabels, companyStatusTones, formatDate, roleLabels } from '@/lib/format';
 
 export async function AdminDashboardPage() {
@@ -82,7 +82,7 @@ export async function AdminDashboardPage() {
               {item.label}
             </p>
             <p style={{ marginTop: 8, fontSize: 36, fontWeight: 800, lineHeight: 1 }}>
-              {item.value}
+              <CountUp value={Number(item.value)} />
             </p>
             <p className="text-muted" style={{ marginTop: 8, fontSize: 14 }}>
               {item.note}
@@ -94,6 +94,37 @@ export async function AdminDashboardPage() {
       <div
         style={{ marginTop: 24, display: 'flex', flexWrap: 'wrap', gap: 20, alignItems: 'stretch' }}
       >
+        <div className="card" style={{ flex: '1 1 320px' }}>
+          <h3 style={{ fontSize: 20, fontWeight: 700 }}>Activité récente</h3>
+          <div
+            style={{ marginTop: 16, display: 'flex', alignItems: 'flex-end', gap: 12, height: 100 }}
+          >
+            {[candidates, companies, offers, applications].map((v, i) => {
+              const max = Math.max(candidates, companies, offers, applications, 1);
+              return (
+                <div key={i} style={{ flex: 1, display: 'grid', gap: 6, justifyItems: 'center' }}>
+                  <span className="text-muted" style={{ fontSize: 12 }}>
+                    {v}
+                  </span>
+                  <div
+                    className="bar-grow"
+                    style={{
+                      width: '100%',
+                      height: `${Math.max(8, (v / max) * 64)}px`,
+                      background: 'var(--color-primary-soft)',
+                      borderTop: '3px solid var(--color-primary)',
+                      borderRadius: '6px 6px 0 0',
+                      animationDelay: `${i * 50}ms`,
+                    }}
+                  />
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-muted" style={{ marginTop: 8, fontSize: 13 }}>
+            Candidats · Entreprises · Offres · Candidatures
+          </p>
+        </div>
         <div className="card" style={{ flex: '1 1 320px' }}>
           <h3 style={{ fontSize: 20, fontWeight: 700 }}>À traiter</h3>
           <div style={{ marginTop: 8 }}>

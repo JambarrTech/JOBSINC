@@ -1,7 +1,7 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { Button, Chip } from '@/components/ui';
+import { Button, Chip, Reveal } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
 import { OfferCard } from '@/features/offers/components/OfferCard';
@@ -25,10 +25,10 @@ export async function HomePage() {
     ]);
 
   const stats = [
-    { value: String(offersCount), label: 'Offres publiées' },
-    { value: String(companiesCount), label: 'Entreprises vérifiées' },
+    { value: String(offersCount), label: 'Offres publiÃ©es' },
+    { value: String(companiesCount), label: 'Entreprises vÃ©rifiÃ©es' },
     { value: String(candidatesCount), label: 'Candidats inscrits' },
-    { value: String(applicationsCount), label: 'Candidatures envoyées' },
+    { value: String(applicationsCount), label: 'Candidatures envoyÃ©es' },
   ];
 
   return (
@@ -41,20 +41,22 @@ export async function HomePage() {
             paddingBottom: 'clamp(56px, 10vw, 112px)',
           }}
         >
-          <h1
-            style={{
-              maxWidth: 760,
-              fontSize: 'clamp(36px,6vw,60px)',
-              fontWeight: 800,
-              lineHeight: 1.05,
-            }}
-          >
-            Des offres vérifiées, du stage au CDI.
-          </h1>
-          <p style={{ maxWidth: 560, marginTop: 20, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
-            Chaque entreprise s&apos;inscrit avec son NINEA. Vous postulez en quelques minutes, sans
-            intermédiaire.
-          </p>
+          <Reveal>
+            <h1
+              style={{
+                maxWidth: 760,
+                fontSize: 'clamp(36px,6vw,60px)',
+                fontWeight: 800,
+                lineHeight: 1.05,
+              }}
+            >
+              Des offres vÃ©rifiÃ©es, du stage au CDI.
+            </h1>
+            <p style={{ maxWidth: 560, marginTop: 20, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
+              Chaque entreprise s&apos;inscrit avec son NINEA. Vous postulez en quelques minutes,
+              sans intermÃ©diaire.
+            </p>
+          </Reveal>
         </div>
       </section>
       <div className="container" style={{ position: 'relative', marginTop: -36 }}>
@@ -74,11 +76,16 @@ export async function HomePage() {
           <input
             className="input"
             style={{ flex: '2 1 260px' }}
-            placeholder="Métier, compétence ou entreprise"
-            aria-label="Métier, compétence ou entreprise"
+            placeholder="MÃ©tier, compÃ©tence ou entreprise"
+            aria-label="MÃ©tier, compÃ©tence ou entreprise"
             name="q"
           />
-          <input className="input" placeholder="Ville" aria-label="Ville" name="city" />
+          <input
+            className="input input-search-animated"
+            placeholder="Ville"
+            aria-label="Ville"
+            name="city"
+          />
           <Button type="submit" style={{ padding: '0 28px' }}>
             Rechercher
           </Button>
@@ -100,7 +107,7 @@ export async function HomePage() {
             gap: 12,
           }}
         >
-          <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Dernières offres</h2>
+          <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>DerniÃ¨res offres</h2>
           <Link
             href={routes.offers}
             style={{
@@ -115,11 +122,11 @@ export async function HomePage() {
         </div>
         {offers.length === 0 ? (
           <p className="text-muted" style={{ marginTop: 24 }}>
-            Aucune offre publiée pour le moment. Revenez bientôt.
+            Aucune offre publiÃ©e pour le moment. Revenez bientÃ´t.
           </p>
         ) : (
-          <ul className="offers-scroll" aria-label="Dernières offres">
-            {offers.map((item) => (
+          <ul className="offers-scroll" aria-label="DerniÃ¨res offres">
+            {offers.map((item, index) => (
               <OfferCard
                 key={item.id}
                 id={item.id}
@@ -131,6 +138,7 @@ export async function HomePage() {
                 initials={initialsFor(item.company.name)}
                 postedAgo={relativeTime(item.createdAt)}
                 verified={item.company.status === 'VERIFIED'}
+                delay={Math.min(index, 6) * 50}
               />
             ))}
           </ul>
@@ -147,7 +155,7 @@ export async function HomePage() {
       >
         <div>
           <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700, lineHeight: 1.2 }}>
-            Se former et se faire connaître
+            Se former et se faire connaÃ®tre
           </h2>
           <p
             style={{
@@ -157,7 +165,7 @@ export async function HomePage() {
             }}
           >
             Entreprises et candidats publient des ateliers, des concours et des discussions.
-            Apprenez auprès de professionnels et montrez ce que vous savez faire.
+            Apprenez auprÃ¨s de professionnels et montrez ce que vous savez faire.
           </p>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -167,7 +175,7 @@ export async function HomePage() {
         </div>
       </section>
       <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
-        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Comment ça marche</h2>
+        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Comment Ã§a marche</h2>
         <div
           style={{
             marginTop: 24,
@@ -196,7 +204,7 @@ export async function HomePage() {
       </section>
       <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
-          Questions fréquentes
+          Questions frÃ©quentes
         </h2>
         <div style={{ marginTop: 24, borderBottom: '1px solid var(--color-border)' }}>
           {faqs.map((item) => (
@@ -220,11 +228,11 @@ export async function HomePage() {
           <div style={{ maxWidth: 600 }}>
             <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Vous recrutez ?</h2>
             <p style={{ marginTop: 12, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
-              Inscrivez votre entreprise avec son NINEA. Une fois le dossier vérifié, vous publiez
-              offres, stages et activités.
+              Inscrivez votre entreprise avec son NINEA. Une fois le dossier vÃ©rifiÃ©, vous
+              publiez offres, stages et activitÃ©s.
             </p>
           </div>
-          <Button href={routes.signup}>Créer le compte entreprise</Button>
+          <Button href={routes.signup}>CrÃ©er le compte entreprise</Button>
         </div>
       </section>
 
@@ -237,7 +245,7 @@ export async function HomePage() {
             color: 'var(--color-muted)',
           }}
         >
-          Une plateforme qui grandit avec la communauté emploi au Sénégal.
+          Une plateforme qui grandit avec la communautÃ© emploi au SÃ©nÃ©gal.
         </p>
         <div
           style={{
@@ -276,7 +284,7 @@ export async function HomePage() {
             color: 'var(--color-muted)',
           }}
         >
-          Des entreprises et structures qui accompagnent l&apos;emploi des talents au Sénégal.
+          Des entreprises et structures qui accompagnent l&apos;emploi des talents au SÃ©nÃ©gal.
         </p>
         <div className="partners-marquee" aria-label="Partenaires">
           <div className="partners-track">

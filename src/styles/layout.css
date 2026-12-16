@@ -374,3 +374,32 @@
     animation: none;
   }
 }
+
+.admin-sidebar__nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.admin-sidebar__indicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  background: var(--color-primary-soft);
+  border-radius: 8px;
+  transition:
+    transform var(--motion-medium) var(--ease-out),
+    height var(--motion-medium) var(--ease-out),
+    opacity var(--motion-base) var(--ease-out);
+  pointer-events: none;
+}
+.admin-sidebar__nav .side-link {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-sidebar__indicator {
+    transition: none;
+  }
+}
