@@ -163,7 +163,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 2. Chiffres clés */}
-      <section className="container" aria-labelledby="chiffres-cles" style={{ marginTop: 'clamp(40px, 7vw, 72px)' }}>
+      <section
+        className="container"
+        aria-labelledby="chiffres-cles"
+        style={{ marginTop: 'clamp(40px, 7vw, 72px)' }}
+      >
         <h2 id="chiffres-cles" style={{ fontSize: 32, fontWeight: 700 }}>
           JobsInc en chiffres
         </h2>
@@ -187,7 +191,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 3. Pourquoi JobsInc */}
-      <section className="container" aria-labelledby="pourquoi-jobsinc" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="pourquoi-jobsinc"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <div style={{ maxWidth: 700 }}>
           <h2 id="pourquoi-jobsinc" style={{ fontSize: 32, fontWeight: 700 }}>
             Pourquoi recruter avec JobsInc
@@ -208,7 +216,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 4. Comment ça marche */}
-      <section className="container" aria-labelledby="comment-ca-marche" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="comment-ca-marche"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <h2 id="comment-ca-marche" style={{ fontSize: 32, fontWeight: 700 }}>
           Comment ça marche
         </h2>
@@ -232,7 +244,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 5. Ce que vous pouvez publier */}
-      <section className="container" aria-labelledby="publier" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="publier"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <div
           style={{
             display: 'grid',
@@ -277,7 +293,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 6. Aperçu de l'espace entreprise */}
-      <section className="container" aria-labelledby="apercu-espace" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="apercu-espace"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <div style={{ maxWidth: 700 }}>
           <h2 id="apercu-espace" style={{ fontSize: 32, fontWeight: 700 }}>
             Un espace entreprise clair et pratique
@@ -430,7 +450,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 7. Offres et tarifs */}
-      <section className="container" aria-labelledby="tarifs" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="tarifs"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <div style={{ maxWidth: 700 }}>
           <h2 id="tarifs" style={{ fontSize: 32, fontWeight: 700 }}>
             Un démarrage simple et gratuit
@@ -448,7 +472,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 8. Témoignages */}
-      <section className="container" aria-labelledby="temoignages" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="temoignages"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <div style={{ maxWidth: 720 }}>
           <h2 id="temoignages" style={{ fontSize: 32, fontWeight: 700 }}>
             Ils recrutent avec JobsInc
@@ -504,7 +532,11 @@ export function EnterprisesPage() {
       </section>
 
       {/* 9. FAQ */}
-      <section className="container" aria-labelledby="faq-entreprises" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <section
+        className="container"
+        aria-labelledby="faq-entreprises"
+        style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
+      >
         <h2 id="faq-entreprises" style={{ fontSize: 32, fontWeight: 700 }}>
           Questions fréquentes
         </h2>

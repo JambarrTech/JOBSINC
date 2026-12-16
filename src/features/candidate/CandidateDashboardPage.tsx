@@ -92,7 +92,9 @@ export async function CandidateDashboardPage() {
         }}
       >
         <div style={{ flex: '2 1 560px', minWidth: 0 }}>
-          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>Mes candidatures</h2>
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>
+            Mes candidatures
+          </h2>
           {applications.length === 0 ? (
             <p className="text-muted" style={{ marginTop: 16 }}>
               Vous n&apos;avez pas encore postulé.{' '}
@@ -128,7 +130,9 @@ export async function CandidateDashboardPage() {
             </ul>
           )}
 
-          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>Mes prochaines activités</h2>
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
+            Mes prochaines activités
+          </h2>
           {registrations.length === 0 ? (
             <p className="text-muted" style={{ marginTop: 16 }}>
               Aucune activité inscrite pour le moment.{' '}
@@ -162,7 +166,9 @@ export async function CandidateDashboardPage() {
             </ul>
           )}
 
-          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>Mes publications</h2>
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
+            Mes publications
+          </h2>
           <p className="text-muted" style={{ marginTop: 8 }}>
             Posez une question ou présentez un projet à la communauté.
           </p>

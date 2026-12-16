@@ -1,4 +1,4 @@
-# JobsInc — plateforme web
+# JobsInc - plateforme web
 
 Application web JobsInc (emploi, employabilité, communauté) construite avec **Next.js 16 (App Router) + React 19 + TypeScript**.
 
@@ -27,9 +27,10 @@ npm run build        # build de production
 npm start            # serveur de production
 npm run lint         # ESLint
 npm run typecheck    # TypeScript (tsc --noEmit)
+npm run test         # tests (node --test + tsx)
 npm run format       # formatage Prettier (src)
 npm run format:check # vérification du formatage
-npm run check        # lint + typecheck + build
+npm run check        # lint + typecheck + test + build
 ```
 
 > Évitez de placer le projet dans un dossier synchronisé (OneDrive/Dropbox) : cela peut verrouiller `.next`/`node_modules` sous Windows. Ne lancez pas `next build` pendant qu'un `next dev` tourne sur le même dossier.
@@ -65,13 +66,14 @@ src/
     validation/              Schémas Zod
     db.ts                    Client Prisma
   styles/                    tokens.css, base.css, components.css, layout.css
+  proxy.ts                   Garde de premier niveau (cookie de session sur espaces privés)
 prisma/
   schema.prisma              Modèle de données
 ```
 
 Principes :
 - **Routes centralisées** dans `src/lib/routes.ts` (liens/pages/API cohérents).
-- **Garde d'accès** côté serveur : layouts (`requireUser`) + API (`requireApiSession` / `requireVerifiedCompany`).
+- **Garde d'accès** côté serveur : proxy (présence cookie) + layouts (`requireUser`) + API (`requireApiSession` / `requireVerifiedCompany`).
 - **Validation** des entrées API avec Zod ; mutations protégées par vérification d'origine (same-origin) et rate limiting.
 - **Design tokens** via variables CSS (`src/styles/tokens.css`).
 
@@ -85,16 +87,19 @@ Principes :
 ## Sécurité (état actuel)
 
 - Sessions httpOnly (hash SHA-256 en base, expiration, révocation), mots de passe hashés (`bcryptjs`).
-- Contrôles de rôle/statut côté serveur (layouts et API).
+- Contrôles de rôle/statut côté serveur (middleware + layouts + API).
 - En-têtes de sécurité dans `next.config.mjs` (CSP, HSTS en production, X-Frame-Options, nosniff, Referrer/Permissions-Policy).
-- La CSP autorise encore `'unsafe-inline'` (scripts/styles inline Next.js) : à durcir (nonce) avant exposition production.
+- Mutations API : contrôle same-origin + rate limiting ; réponses sensibles en `no-store`.
+- La CSP autorise encore `'unsafe-inline'` (scripts/styles inline Next.js) : à durcir (nonce) avant exposition production à fort risque.
 
 ## Qualité
 
-- CI GitHub Actions (`.github/workflows/ci.yml`) : lint, format check, typecheck, build.
-- `npm run check` exécute lint + typecheck + build en local.
+- CI GitHub Actions (`.github/workflows/ci.yml`) : lint, format check, typecheck, tests, build.
+- `npm run check` exécute lint + typecheck + test + build en local.
+- Tests unitaires Node (`node --test` + `tsx`) sur les utilitaires critiques (format, routes, validation, helpers API).
 
 ## Notes
 
 - Le détail d'une offre est servi par la route dynamique `/offres/[id]`.
-- Le client Prisma est généré dans `src/generated/prisma` (répertoire ignoré par Prettier).
+- Le client Prisma est généré dans `src/generated/prisma`.
+- Le rate limit API est en mémoire (adapté à une instance Node unique) ; prévoir un store partagé (Redis) pour du multi-instance.

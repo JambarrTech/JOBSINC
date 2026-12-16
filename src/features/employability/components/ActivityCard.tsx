@@ -77,7 +77,10 @@ export function ActivityCard({
         {location} · {formatDate(date)}
       </p>
       <div className="card__footer">
-        <span className="text-muted" style={{ fontSize: 14, minWidth: 0, overflowWrap: 'break-word' }}>
+        <span
+          className="text-muted"
+          style={{ fontSize: 14, minWidth: 0, overflowWrap: 'break-word' }}
+        >
           {host}
         </span>
         <RegisterActivityButton

@@ -22,7 +22,10 @@ export async function HomePage() {
       <section style={{ background: 'var(--color-primary)' }}>
         <div
           className="container"
-          style={{ paddingTop: 'clamp(48px, 9vw, 80px)', paddingBottom: 'clamp(56px, 10vw, 112px)' }}
+          style={{
+            paddingTop: 'clamp(48px, 9vw, 80px)',
+            paddingBottom: 'clamp(56px, 10vw, 112px)',
+          }}
         >
           <h1
             style={{
@@ -132,7 +135,13 @@ export async function HomePage() {
           <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700, lineHeight: 1.2 }}>
             Se former et se faire connaître
           </h2>
-          <p style={{ marginTop: 16, fontSize: 'clamp(15px, 2.5vw, 18px)', color: 'var(--color-muted)' }}>
+          <p
+            style={{
+              marginTop: 16,
+              fontSize: 'clamp(15px, 2.5vw, 18px)',
+              color: 'var(--color-muted)',
+            }}
+          >
             Entreprises et candidats publient des ateliers, des concours et des discussions.
             Apprenez auprès de professionnels et montrez ce que vous savez faire.
           </p>
@@ -144,9 +153,7 @@ export async function HomePage() {
         </div>
       </section>
       <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
-        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
-          Comment ça marche
-        </h2>
+        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Comment ça marche</h2>
         <div
           style={{
             marginTop: 24,
@@ -197,9 +204,7 @@ export async function HomePage() {
           }}
         >
           <div style={{ maxWidth: 600 }}>
-            <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
-              Vous recrutez ?
-            </h2>
+            <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Vous recrutez ?</h2>
             <p style={{ marginTop: 12, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
               Inscrivez votre entreprise avec son NINEA. Une fois le dossier vérifié, vous publiez
               offres, stages et activités.

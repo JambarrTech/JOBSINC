@@ -108,7 +108,10 @@ export async function EmployabilityPage({
           }}
         >
           <div style={{ minWidth: 0 }}>
-            <h2 id="activities-heading" style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 700 }}>
+            <h2
+              id="activities-heading"
+              style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 700 }}
+            >
               Prochaines activités
             </h2>
             <p className="text-muted" style={{ marginTop: 6, fontSize: 15 }}>
@@ -165,12 +168,16 @@ export async function EmployabilityPage({
             </p>
             <p style={{ marginTop: 8, fontSize: 15, lineHeight: 1.7 }}>
               {type
-                ? "Essayez un autre filtre ou revenez plus tard pour découvrir de nouvelles opportunités."
+                ? 'Essayez un autre filtre ou revenez plus tard pour découvrir de nouvelles opportunités.'
                 : 'Revenez bientôt pour découvrir les prochains ateliers, formations et job datings.'}
             </p>
             {type && (
               <div style={{ marginTop: 16 }}>
-                <Button href={routes.employability} variant="outline" style={{ padding: '8px 16px' }}>
+                <Button
+                  href={routes.employability}
+                  variant="outline"
+                  style={{ padding: '8px 16px' }}
+                >
                   Voir toutes les activités
                 </Button>
               </div>

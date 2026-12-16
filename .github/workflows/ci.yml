@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Lint, types et build
+    name: Lint, types, tests et build
     runs-on: ubuntu-latest
     env:
       NEXT_TELEMETRY_DISABLED: 1
@@ -36,6 +36,13 @@ jobs:
 
       - name: Vérification des types
         run: npm run typecheck
+
+      - name: Tests
+        run: npm run test
+
+      - name: Audit des dépendances (prod)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
 
       - name: Build de production
         run: npm run build

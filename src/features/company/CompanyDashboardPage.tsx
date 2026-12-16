@@ -58,9 +58,7 @@ export async function CompanyDashboardPage() {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h1 style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800 }}>
-              {company.name}
-            </h1>
+            <h1 style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800 }}>{company.name}</h1>
             {company.status === 'VERIFIED' ? (
               <span
                 className="verified-badge"
@@ -99,7 +97,9 @@ export async function CompanyDashboardPage() {
         }}
       >
         <div style={{ flex: '2 1 560px', minWidth: 0 }}>
-          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>Mes offres</h2>
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 0 }}>
+            Mes offres
+          </h2>
           {company.offers.length === 0 ? (
             <p className="text-muted" style={{ marginTop: 16 }}>
               Aucune offre pour le moment.
@@ -130,7 +130,9 @@ export async function CompanyDashboardPage() {
             </ul>
           )}
 
-          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>Candidatures récentes</h2>
+          <h2 style={{ fontSize: 'clamp(21px, 3.5vw, 26px)', fontWeight: 700, marginTop: 40 }}>
+            Candidatures récentes
+          </h2>
           {recentApplications.length === 0 ? (
             <p className="text-muted" style={{ marginTop: 16 }}>
               Aucune candidature reçue pour le moment.

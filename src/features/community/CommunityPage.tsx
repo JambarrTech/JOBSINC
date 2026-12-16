@@ -159,9 +159,7 @@ export async function CommunityPage({
             }}
           >
             <h3 style={{ fontSize: 20, fontWeight: 700 }}>Une question, un projet à montrer ?</h3>
-            <p style={{ marginTop: 8 }}>
-              Publiez dans la communauté. Un compte est nécessaire.
-            </p>
+            <p style={{ marginTop: 8 }}>Publiez dans la communauté. Un compte est nécessaire.</p>
             <Button href={newPostHref} style={{ marginTop: 16 }}>
               Nouvelle publication
             </Button>

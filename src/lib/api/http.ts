@@ -70,6 +70,7 @@ export function rateLimit(key: string, limit: number, windowMs: number): void {
 
   if (!bucket || bucket.resetAt <= now) {
     buckets.set(key, { count: 1, resetAt: now + windowMs });
+    pruneBuckets(now);
     return;
   }
 
@@ -78,11 +79,19 @@ export function rateLimit(key: string, limit: number, windowMs: number): void {
     throw new ApiError(429, 'Trop de tentatives. Réessayez dans quelques minutes.');
   }
 
-  if (buckets.size > 10_000) {
-    for (const [bucketKey, value] of buckets) {
-      if (value.resetAt <= now) buckets.delete(bucketKey);
-    }
+  pruneBuckets(now);
+}
+
+function pruneBuckets(now: number): void {
+  if (buckets.size <= 10_000) return;
+  for (const [bucketKey, value] of buckets) {
+    if (value.resetAt <= now) buckets.delete(bucketKey);
   }
+}
+
+/** Visible pour les tests : remet le limiteur à zéro. */
+export function resetRateLimit(): void {
+  buckets.clear();
 }
 
 function prismaCode(error: unknown): string | undefined {

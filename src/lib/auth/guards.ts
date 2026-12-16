@@ -12,7 +12,7 @@ export async function requireApiSession(roles?: readonly UserRole[]): Promise<Se
   }
 
   if (roles && !roles.includes(user.role)) {
-    throw new ApiError(403, 'Votre profil ne permet pas d’effectuer cette action.');
+    throw new ApiError(403, "Votre profil ne permet pas d'effectuer cette action.");
   }
 
   return user;
@@ -26,7 +26,7 @@ export async function requireVerifiedCompany(): Promise<{
   const user = await requireApiSession(['COMPANY']);
 
   if (!user.company || user.company.status !== 'VERIFIED') {
-    throw new ApiError(403, 'Le compte entreprise doit être validé par l’administration.');
+    throw new ApiError(403, "Le compte entreprise doit être validé par l'administration.");
   }
 
   return { user, companyId: user.company.id };

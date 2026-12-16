@@ -71,7 +71,9 @@ export function OfferDetailPage({
                 {initialsFor(offer.company.name)}
               </Monogram>
               <div>
-                <h1 style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800, lineHeight: 1.1 }}>
+                <h1
+                  style={{ fontSize: 'clamp(26px, 5vw, 40px)', fontWeight: 800, lineHeight: 1.1 }}
+                >
                   {offer.title}
                 </h1>
                 <p className="text-muted" style={{ marginTop: 4 }}>
