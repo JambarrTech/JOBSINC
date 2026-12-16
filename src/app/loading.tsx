@@ -1,11 +1,15 @@
 import { PageFrame } from '@/components/layout';
+import { CardsLoading } from '@/components/ui';
 
 export default function Loading() {
   return (
     <PageFrame>
-      <div className="container status-page" role="status" aria-live="polite">
-        <span className="status-page__spinner" aria-hidden="true" />
-        <p className="text-muted">Chargement…</p>
+      <div className="container" style={{ paddingTop: 32, paddingBottom: 32 }}>
+        <div style={{ display: 'grid', gap: 10, maxWidth: 420 }}>
+          <div className="skeleton skeleton-line--lg" style={{ height: 32, width: '70%' }} />
+          <div className="skeleton skeleton-line" style={{ width: '90%' }} />
+        </div>
+        <CardsLoading count={6} label="Chargement du contenu..." />
       </div>
     </PageFrame>
   );

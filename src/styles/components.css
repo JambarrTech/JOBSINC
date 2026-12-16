@@ -355,3 +355,58 @@
   scroll-snap-align: start;
   min-width: 0;
 }
+
+/* Skeleton loading */
+.skeleton {
+  background: linear-gradient(90deg, #eef2e8 25%, #f7f9f4 37%, #eef2e8 63%);
+  background-size: 400% 100%;
+  animation: skeleton-shimmer 1.2s ease-in-out infinite;
+  border-radius: 8px;
+}
+.skeleton-line {
+  height: 14px;
+  width: 100%;
+}
+.skeleton-line--sm {
+  height: 12px;
+  width: 60%;
+}
+.skeleton-line--lg {
+  height: 22px;
+  width: 70%;
+}
+.skeleton-pill {
+  height: 28px;
+  width: 96px;
+  border-radius: 999px;
+}
+.skeleton-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.skeleton-card {
+  min-height: 180px;
+}
+.cards-loading-grid {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 20px;
+}
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}
