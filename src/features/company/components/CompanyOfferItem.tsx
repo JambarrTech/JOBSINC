@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { Badge, Button, Monogram } from '@/components/ui';
 import type { BadgeTone } from '@/components/ui';
@@ -46,7 +46,7 @@ export function CompanyOfferItem({
           variant="outline"
           style={{ padding: '8px 16px' }}
         >
-          GÃ©rer
+          Gérer
         </Button>
       </div>
     </li>

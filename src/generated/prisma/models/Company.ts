@@ -155,7 +155,7 @@ export type CompanyAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Companies from the position of the cursor.
+   * Take `?n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -1574,7 +1574,7 @@ export type CompanyFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Companies from the position of the cursor.
+   * Take `?n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -1626,7 +1626,7 @@ export type CompanyFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Companies from the position of the cursor.
+   * Take `?n` Companies from the position of the cursor.
    */
   take?: number
   /**
@@ -1678,7 +1678,7 @@ export type CompanyFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Companies from the position of the cursor.
+   * Take `?n` Companies from the position of the cursor.
    */
   take?: number
   /**

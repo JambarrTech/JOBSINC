@@ -101,7 +101,7 @@ export type PasswordResetTokenAggregateArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` PasswordResetTokens from the position of the cursor.
+   * Take `?n` PasswordResetTokens from the position of the cursor.
    */
   take?: number
   /**
@@ -1044,7 +1044,7 @@ export type PasswordResetTokenFindFirstArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` PasswordResetTokens from the position of the cursor.
+   * Take `?n` PasswordResetTokens from the position of the cursor.
    */
   take?: number
   /**
@@ -1096,7 +1096,7 @@ export type PasswordResetTokenFindFirstOrThrowArgs<ExtArgs extends runtime.Types
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` PasswordResetTokens from the position of the cursor.
+   * Take `?n` PasswordResetTokens from the position of the cursor.
    */
   take?: number
   /**
@@ -1148,7 +1148,7 @@ export type PasswordResetTokenFindManyArgs<ExtArgs extends runtime.Types.Extensi
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` PasswordResetTokens from the position of the cursor.
+   * Take `?n` PasswordResetTokens from the position of the cursor.
    */
   take?: number
   /**

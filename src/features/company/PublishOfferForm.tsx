@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -49,7 +49,7 @@ export function PublishOfferForm() {
       router.push(routes.company.dashboard);
       router.refresh();
     } catch {
-      setError('Erreur rÃ©seau.');
+      setError('Erreur réseau.');
     } finally {
       setLoading(false);
     }
@@ -68,7 +68,7 @@ export function PublishOfferForm() {
         <div style={{ marginTop: 20 }}>
           <h1 style={{ fontSize: 40, fontWeight: 800 }}>Publier une offre</h1>
           <p className="text-muted" style={{ marginTop: 8, fontSize: 18 }}>
-            Votre offre apparaÃ®t dans la liste dÃ¨s sa publication.
+            Votre offre apparaît dans la liste dès sa publication.
           </p>
         </div>
         <form
@@ -120,7 +120,7 @@ export function PublishOfferForm() {
               required
             />
           </Field>
-          <Field label="Profil recherchÃ©">
+          <Field label="Profil recherché">
             <textarea
               className="input"
               style={{ height: 140, padding: '12px 16px', resize: 'vertical' }}

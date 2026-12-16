@@ -107,7 +107,7 @@ export type ApplicationAggregateArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Applications from the position of the cursor.
+   * Take `?n` Applications from the position of the cursor.
    */
   take?: number
   /**
@@ -1221,7 +1221,7 @@ export type ApplicationFindFirstArgs<ExtArgs extends runtime.Types.Extensions.In
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Applications from the position of the cursor.
+   * Take `?n` Applications from the position of the cursor.
    */
   take?: number
   /**
@@ -1273,7 +1273,7 @@ export type ApplicationFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Applications from the position of the cursor.
+   * Take `?n` Applications from the position of the cursor.
    */
   take?: number
   /**
@@ -1325,7 +1325,7 @@ export type ApplicationFindManyArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Applications from the position of the cursor.
+   * Take `?n` Applications from the position of the cursor.
    */
   take?: number
   /**

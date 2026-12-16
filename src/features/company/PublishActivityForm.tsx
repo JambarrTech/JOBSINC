@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import Link from 'next/link';
@@ -39,13 +39,13 @@ export function PublishActivityForm() {
       });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
-        setError(data.error ?? "Impossible de publier l'activitÃ©.");
+        setError(data.error ?? "Impossible de publier l'activité.");
         return;
       }
       router.push(routes.company.dashboard);
       router.refresh();
     } catch {
-      setError('Erreur rÃ©seau.');
+      setError('Erreur réseau.');
     } finally {
       setLoading(false);
     }
@@ -62,9 +62,9 @@ export function PublishActivityForm() {
           Retour
         </Link>
         <div style={{ marginTop: 20 }}>
-          <h1 style={{ fontSize: 40, fontWeight: 800 }}>Publier une activitÃ©</h1>
+          <h1 style={{ fontSize: 40, fontWeight: 800 }}>Publier une activité</h1>
           <p className="text-muted" style={{ marginTop: 8, fontSize: 18 }}>
-            Votre activitÃ© sera visible par les candidats.
+            Votre activité sera visible par les candidats.
           </p>
         </div>
         <form
@@ -114,7 +114,7 @@ export function PublishActivityForm() {
               required
             />
           </Field>
-          <Field label="CapacitÃ© (facultatif)">
+          <Field label="Capacité (facultatif)">
             <input
               className="input"
               type="number"
@@ -135,7 +135,7 @@ export function PublishActivityForm() {
           {error && <FormFeedback tone="error">{error}</FormFeedback>}
           <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
             <Button type="submit" disabled={loading}>
-              {loading ? 'Publicationâ€¦' : "Publier l'activitÃ©"}
+              {loading ? 'Publication…' : "Publier l'activité"}
             </Button>
             <Button href={routes.company.dashboard} variant="outline">
               Annuler

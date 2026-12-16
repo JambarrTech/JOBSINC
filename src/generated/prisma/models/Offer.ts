@@ -143,7 +143,7 @@ export type OfferAggregateArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Offers from the position of the cursor.
+   * Take `?n` Offers from the position of the cursor.
    */
   take?: number
   /**
@@ -1442,7 +1442,7 @@ export type OfferFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Internal
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Offers from the position of the cursor.
+   * Take `?n` Offers from the position of the cursor.
    */
   take?: number
   /**
@@ -1494,7 +1494,7 @@ export type OfferFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Offers from the position of the cursor.
+   * Take `?n` Offers from the position of the cursor.
    */
   take?: number
   /**
@@ -1546,7 +1546,7 @@ export type OfferFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Offers from the position of the cursor.
+   * Take `?n` Offers from the position of the cursor.
    */
   take?: number
   /**

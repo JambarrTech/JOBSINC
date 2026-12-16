@@ -89,7 +89,7 @@ export type ActivityRegistrationAggregateArgs<ExtArgs extends runtime.Types.Exte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` ActivityRegistrations from the position of the cursor.
+   * Take `?n` ActivityRegistrations from the position of the cursor.
    */
   take?: number
   /**
@@ -1094,7 +1094,7 @@ export type ActivityRegistrationFindFirstArgs<ExtArgs extends runtime.Types.Exte
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` ActivityRegistrations from the position of the cursor.
+   * Take `?n` ActivityRegistrations from the position of the cursor.
    */
   take?: number
   /**
@@ -1146,7 +1146,7 @@ export type ActivityRegistrationFindFirstOrThrowArgs<ExtArgs extends runtime.Typ
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` ActivityRegistrations from the position of the cursor.
+   * Take `?n` ActivityRegistrations from the position of the cursor.
    */
   take?: number
   /**
@@ -1198,7 +1198,7 @@ export type ActivityRegistrationFindManyArgs<ExtArgs extends runtime.Types.Exten
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` ActivityRegistrations from the position of the cursor.
+   * Take `?n` ActivityRegistrations from the position of the cursor.
    */
   take?: number
   /**

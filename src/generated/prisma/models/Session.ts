@@ -95,7 +95,7 @@ export type SessionAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Sessions from the position of the cursor.
+   * Take `?n` Sessions from the position of the cursor.
    */
   take?: number
   /**
@@ -1009,7 +1009,7 @@ export type SessionFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Sessions from the position of the cursor.
+   * Take `?n` Sessions from the position of the cursor.
    */
   take?: number
   /**
@@ -1061,7 +1061,7 @@ export type SessionFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Sessions from the position of the cursor.
+   * Take `?n` Sessions from the position of the cursor.
    */
   take?: number
   /**
@@ -1113,7 +1113,7 @@ export type SessionFindManyArgs<ExtArgs extends runtime.Types.Extensions.Interna
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
    * 
-   * Take `±n` Sessions from the position of the cursor.
+   * Take `?n` Sessions from the position of the cursor.
    */
   take?: number
   /**
