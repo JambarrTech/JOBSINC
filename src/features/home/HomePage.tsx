@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { Button, Chip, Reveal, StatCard } from '@/components/ui';
+import { Button, Reveal, StatCard } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
 import { OfferCard } from '@/features/offers/components/OfferCard';
@@ -60,7 +60,7 @@ export async function HomePage() {
         </div>
       </section>
 
-      <div className="container" style={{ position: 'relative', marginTop: -36 }}>
+      <div className="container" style={{ position: 'relative', marginTop: -36, marginBottom: 32 }}>
         <form
           action={routes.offers}
           method="get"
@@ -91,12 +91,6 @@ export async function HomePage() {
             Rechercher
           </Button>
         </form>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
-          <Chip href={{ pathname: routes.offers, query: { type: 'EMPLOI' } }}>Emploi</Chip>
-          <Chip href={{ pathname: routes.offers, query: { type: 'STAGE' } }}>Stage</Chip>
-          <Chip href={{ pathname: routes.offers, query: { type: 'ALTERNANCE' } }}>Alternance</Chip>
-          <Chip href={{ pathname: routes.offers, query: { type: 'FREELANCE' } }}>Freelance</Chip>
-        </div>
       </div>
 
       <section className="container" style={{ marginTop: 'clamp(48px, 8vw, 80px)' }}>
