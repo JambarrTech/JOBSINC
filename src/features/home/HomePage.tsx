@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { Button, Reveal, StatCard } from '@/components/ui';
+import { Button, Chip, Reveal, StatCard } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
 import { OfferCard } from '@/features/offers/components/OfferCard';
@@ -59,6 +59,45 @@ export async function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      <div className="container" style={{ position: 'relative', marginTop: -36 }}>
+        <form
+          action={routes.offers}
+          method="get"
+          style={{
+            background: 'var(--color-white)',
+            borderRadius: 16,
+            padding: 12,
+            boxShadow: '0 12px 32px rgba(42,37,34,.14)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 8,
+          }}
+        >
+          <input
+            className="input"
+            style={{ flex: '2 1 260px' }}
+            placeholder="Métier, compétence ou entreprise"
+            aria-label="Métier, compétence ou entreprise"
+            name="q"
+          />
+          <input
+            className="input input-search-animated"
+            placeholder="Ville"
+            aria-label="Ville"
+            name="city"
+          />
+          <Button type="submit" style={{ padding: '0 28px' }}>
+            Rechercher
+          </Button>
+        </form>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 16 }}>
+          <Chip href={{ pathname: routes.offers, query: { type: 'EMPLOI' } }}>Emploi</Chip>
+          <Chip href={{ pathname: routes.offers, query: { type: 'STAGE' } }}>Stage</Chip>
+          <Chip href={{ pathname: routes.offers, query: { type: 'ALTERNANCE' } }}>Alternance</Chip>
+          <Chip href={{ pathname: routes.offers, query: { type: 'FREELANCE' } }}>Freelance</Chip>
+        </div>
+      </div>
 
       <section className="container" style={{ marginTop: 'clamp(48px, 8vw, 80px)' }}>
         <div
