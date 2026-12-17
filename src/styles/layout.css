@@ -200,7 +200,7 @@
 
 /* Pied de page */
 .site-footer {
-  margin-top: clamp(28px, 5vw, 56px);
+  margin-top: clamp(32px, 5vw, 64px);
   border-top: 1px solid var(--color-border);
 }
 .site-footer__inner {

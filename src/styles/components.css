@@ -274,16 +274,22 @@
 }
 
 /* Partenaires (marquee horizontal) */
+.partners-section {
+  margin-top: clamp(40px, 7vw, 72px);
+}
 .partners-marquee {
   overflow: hidden;
   margin-top: 24px;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  padding-block: 4px; /* espace pour l'ombre des cartes, sans créer de grand vide */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 }
 .partners-track {
   display: flex;
   gap: 16px;
   width: max-content;
   animation: partners-scroll 28s linear infinite;
+  will-change: transform;
 }
 .partners-marquee:hover .partners-track,
 .partners-marquee:focus-within .partners-track {
@@ -331,10 +337,25 @@
     transform: translateX(calc(-50% - 8px));
   }
 }
+@media (max-width: 640px) {
+  .partners-marquee { margin-top: 20px; }
+  .partner-card { flex-basis: 220px; padding: 16px; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .partners-marquee {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding-inline: 16px;
+    scroll-snap-type: x proximity;
+  }
   .partners-track {
     animation: none;
+    width: max-content;
   }
+  .partner-card { scroll-snap-align: start; }
+  .partner-card[data-duplicate='true'] { display: none; }
 }
 
 /* Dernieres offres (defilement horizontal) */

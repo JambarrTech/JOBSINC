@@ -252,19 +252,22 @@ export async function HomePage() {
         </div>
       </section>
 
-      <section className="container" style={{ marginTop: 'clamp(32px, 6vw, 64px)' }}>
-        <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
-          Ils nous font confiance
-        </h2>
-        <p
-          style={{
-            marginTop: 12,
-            fontSize: 'clamp(15px, 2.5vw, 18px)',
-            color: 'var(--color-muted)',
-          }}
-        >
-          Des entreprises et structures qui accompagnent l&apos;emploi des talents au Sénégal.
-        </p>
+      <section className="partners-section" aria-labelledby="partners-title">
+        <div className="container">
+          <h2 id="partners-title" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
+            Ils nous font confiance
+          </h2>
+          <p
+            style={{
+              marginTop: 12,
+              fontSize: 'clamp(15px, 2.5vw, 18px)',
+              color: 'var(--color-muted)',
+              maxWidth: 720,
+            }}
+          >
+            Des entreprises et structures qui accompagnent l&apos;emploi des talents au Sénégal.
+          </p>
+        </div>
         <div className="partners-marquee" aria-label="Partenaires">
           <div className="partners-track">
             {[...partners, ...partners].map((partner, index) => (
@@ -272,6 +275,7 @@ export async function HomePage() {
                 key={`${partner.name}-${index}`}
                 className="partner-card"
                 aria-hidden={index >= partners.length}
+                data-duplicate={index >= partners.length ? 'true' : undefined}
               >
                 <span className="partner-card__mark" aria-hidden="true">
                   {initialsFor(partner.name)}
