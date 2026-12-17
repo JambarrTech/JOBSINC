@@ -103,8 +103,8 @@ export async function HomePage() {
         <div
           style={{
             display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'flex-end',
+            flexWrap: 'nowrap',
+            alignItems: 'center',
             justifyContent: 'space-between',
             gap: 12,
           }}
