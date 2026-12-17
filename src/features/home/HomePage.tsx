@@ -252,7 +252,7 @@ export async function HomePage() {
         </div>
       </section>
 
-      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+      <section className="container" style={{ marginTop: 'clamp(40px, 7vw, 72px)' }}>
         <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
           Ils nous font confiance
         </h2>
