@@ -76,12 +76,12 @@ export async function HomePage() {
         >
           <input
             className="input"
-            style={{ flex: '1 1 260px' }}
+            style={{ flex: 1, minWidth: 0 }}
             placeholder="Métier, compétence ou entreprise"
             aria-label="Métier, compétence ou entreprise"
             name="q"
           />
-          <Button type="submit" style={{ padding: '0 28px' }}>
+          <Button type="submit" style={{ padding: '0 20px', whiteSpace: 'nowrap' }}>
             Rechercher
           </Button>
         </form>
