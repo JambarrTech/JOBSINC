@@ -70,22 +70,16 @@ export async function HomePage() {
             padding: 12,
             boxShadow: '0 12px 32px rgba(42,37,34,.14)',
             display: 'flex',
-            flexWrap: 'wrap',
+            alignItems: 'center',
             gap: 8,
           }}
         >
           <input
             className="input"
-            style={{ flex: '2 1 260px' }}
+            style={{ flex: '1 1 260px' }}
             placeholder="Métier, compétence ou entreprise"
             aria-label="Métier, compétence ou entreprise"
             name="q"
-          />
-          <input
-            className="input input-search-animated"
-            placeholder="Ville"
-            aria-label="Ville"
-            name="city"
           />
           <Button type="submit" style={{ padding: '0 28px' }}>
             Rechercher
