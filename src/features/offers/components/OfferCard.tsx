@@ -100,7 +100,7 @@ export function OfferCard({
           {initials}
         </div>
         <div className="listing-card__company">
-          <p className="listing-card__company-name">{company}</p>
+          <p className="listing-card__company-name" title={company}>{company}</p>
           <p className="listing-card__meta-row">
             <IconPin />
             <span>{city}</span>
