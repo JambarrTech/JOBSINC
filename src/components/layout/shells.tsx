@@ -12,11 +12,9 @@ import { SiteHeader } from './SiteHeader';
 export function VisitorShell({
   children,
   user,
-  footerOffset,
 }: {
   children: ReactNode;
   user?: SessionUser | null;
-  footerOffset?: number;
 }) {
   return (
     <PageFrame>
@@ -24,7 +22,7 @@ export function VisitorShell({
       <PageTransition>
         <main>{children}</main>
       </PageTransition>
-      <SiteFooter offset={footerOffset} />
+      <SiteFooter />
     </PageFrame>
   );
 }

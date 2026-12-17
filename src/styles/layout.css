@@ -198,10 +198,21 @@
   }
 }
 
-/* Pied de page */
+/* Pied de page : espacement volontairement réduit après le carrousel partenaires.
+   La hauteur reste adaptée au contenu (pas de min-height). */
 .site-footer {
-  margin-top: clamp(32px, 5vw, 64px);
+  margin-top: 56px; /* desktop : 56px + 4px d'ombre des cartes ≈ 60px */
   border-top: 1px solid var(--color-border);
+}
+@media (min-width: 641px) and (max-width: 1023px) {
+  .site-footer {
+    margin-top: 48px; /* tablette : ≈ 52px */
+  }
+}
+@media (max-width: 640px) {
+  .site-footer {
+    margin-top: 36px; /* mobile : 36px + 4px d'ombre ≈ 40px */
+  }
 }
 .site-footer__inner {
   padding-top: 40px;

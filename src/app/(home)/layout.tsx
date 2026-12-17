@@ -5,7 +5,7 @@ import { getSession } from '@/lib/auth/session';
 export default async function Layout({ children }: { children: ReactNode }) {
   const user = await getSession();
   return (
-    <VisitorShell user={user} footerOffset={96}>
+    <VisitorShell user={user}>
       {children}
     </VisitorShell>
   );

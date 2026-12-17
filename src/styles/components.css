@@ -273,16 +273,29 @@
   font-weight: 700;
 }
 
-/* Partenaires (marquee horizontal) */
+/* Partenaires (carrousel pleine largeur, fondu symétrique aligné sur le container) */
 .partners-section {
+  --partners-gutter: 40px;
   margin-top: clamp(40px, 7vw, 72px);
 }
 .partners-marquee {
   overflow: hidden;
   margin-top: 24px;
-  padding-block: 4px; /* espace pour l'ombre des cartes, sans créer de grand vide */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  padding-block: 4px; /* uniquement pour l'ombre des cartes */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--partners-gutter),
+    #000 calc(100% - var(--partners-gutter)),
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--partners-gutter),
+    #000 calc(100% - var(--partners-gutter)),
+    transparent 100%
+  );
 }
 .partners-track {
   display: flex;
@@ -337,9 +350,15 @@
     transform: translateX(calc(-50% - 8px));
   }
 }
+@media (max-width: 768px) {
+  .partners-section { --partners-gutter: 24px; }
+}
 @media (max-width: 640px) {
   .partners-marquee { margin-top: 20px; }
   .partner-card { flex-basis: 220px; padding: 16px; }
+}
+@media (max-width: 480px) {
+  .partners-section { --partners-gutter: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .partners-marquee {
@@ -347,7 +366,7 @@
     overflow-y: hidden;
     -webkit-mask-image: none;
     mask-image: none;
-    padding-inline: 16px;
+    padding-inline: var(--partners-gutter);
     scroll-snap-type: x proximity;
   }
   .partners-track {

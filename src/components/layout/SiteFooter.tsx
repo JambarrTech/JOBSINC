@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 
-/** Pied de page commun. `offset` règle l'espace au-dessus (80 px par défaut). */
-export function SiteFooter({ offset }: { offset?: number }) {
+/** Pied de page commun : l'espacement au-dessus est géré par `.site-footer`. */
+export function SiteFooter() {
   return (
-    <footer className="site-footer" style={offset ? { marginTop: offset } : undefined}>
+    <footer className="site-footer">
       <div className="container site-footer__inner">
         <div className="site-footer__about">
           <p className="site-footer__brand">JobsInc</p>
