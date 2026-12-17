@@ -6,7 +6,6 @@ import {
   enterpriseBenefits,
   enterpriseFaqs,
   enterprisePartnersExamples,
-  enterpriseStats,
   enterpriseSteps,
   enterpriseTestimonials,
   pricingPlans,
@@ -14,7 +13,6 @@ import {
 } from '@/data/enterprises';
 import { BenefitCard } from './components/BenefitCard';
 import { PricingCard } from './components/PricingCard';
-import { StatCard } from './components/StatCard';
 import { StepCard } from './components/StepCard';
 import { TestimonialCard } from './components/TestimonialCard';
 
@@ -160,34 +158,6 @@ export function EnterprisesPage() {
             </ul>
           </div>
         </div>
-      </section>
-
-      {/* 2. Chiffres clés */}
-      <section
-        className="container"
-        aria-labelledby="chiffres-cles"
-        style={{ marginTop: 'clamp(40px, 7vw, 72px)' }}
-      >
-        <h2 id="chiffres-cles" style={{ fontSize: 32, fontWeight: 700 }}>
-          JobsInc en chiffres
-        </h2>
-        <p className="text-muted" style={{ marginTop: 10, maxWidth: 680, lineHeight: 1.7 }}>
-          Une plateforme en croissance pour connecter les entreprises et les talents au Sénégal.
-        </p>
-        <ul
-          style={{
-            listStyle: 'none',
-            margin: '24px 0 0',
-            padding: 0,
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: 20,
-          }}
-        >
-          {enterpriseStats.map((stat) => (
-            <StatCard key={stat.label} {...stat} />
-          ))}
-        </ul>
       </section>
 
       {/* 3. Pourquoi JobsInc */}
