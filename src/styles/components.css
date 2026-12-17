@@ -1056,15 +1056,15 @@
 .stat-card {
   background: #FFFFFF;
   border: 1px solid #ECEAE8;
-  border-radius: 20px;
+  border-radius: 16px;
   box-shadow: 0 1px 2px rgba(42, 37, 34, 0.04);
-  padding: 18px 20px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
   height: 100%;
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1090,7 +1090,7 @@
 }
 .stat-card__value {
   margin: 0;
-  font-size: clamp(30px, 3.5vw, 40px);
+  font-size: clamp(28px, 3vw, 36px);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
