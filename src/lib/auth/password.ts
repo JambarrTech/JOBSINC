@@ -1,4 +1,3 @@
-import 'server-only';
 import { compare, hash } from 'bcryptjs';
 
 const ROUNDS = 12;

@@ -1,4 +1,3 @@
-import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
 
 export const SESSION_COOKIE = 'jobsinc_session';

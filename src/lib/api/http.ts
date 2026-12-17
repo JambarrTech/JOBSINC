@@ -39,7 +39,7 @@ export function assertSameOrigin(request: Request): void {
   }
 
   if (originHost !== host) {
-    throw new ApiError(403, 'Origine de la requête non autorisée.');
+    throw new ApiError(403, "Origine de la requête non autorisée.");
   }
 }
 
@@ -63,23 +63,64 @@ export function clientIp(request: Request): string {
   return request.headers.get('x-real-ip') ?? 'inconnue';
 }
 
-/** Limiteur en mémoire (suffisant pour un déploiement Node unique). */
-export function rateLimit(key: string, limit: number, windowMs: number): void {
+async function rateLimitUpstash(key: string, limit: number, windowMs: number): Promise<boolean | null> {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+
+  const windowSeconds = Math.max(1, Math.ceil(windowMs / 1000));
+  const redisKey = 'rl:' + key;
+  const res = await fetch(url + '/pipeline', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify([
+      ['INCR', redisKey],
+      ['EXPIRE', redisKey, windowSeconds, 'NX'],
+    ]),
+    cache: 'no-store',
+  });
+  if (!res.ok) return null;
+  const data = (await res.json()) as Array<{ result?: unknown }>;
+  const count = Number(data?.[0]?.result);
+  if (!Number.isFinite(count)) return null;
+  return count <= limit;
+}
+
+function rateLimitMemory(key: string, limit: number, windowMs: number): boolean {
   const now = Date.now();
   const bucket = buckets.get(key);
 
   if (!bucket || bucket.resetAt <= now) {
     buckets.set(key, { count: 1, resetAt: now + windowMs });
     pruneBuckets(now);
-    return;
+    return true;
   }
 
   bucket.count += 1;
-  if (bucket.count > limit) {
-    throw new ApiError(429, 'Trop de tentatives. Réessayez dans quelques minutes.');
+  pruneBuckets(now);
+  return bucket.count <= limit;
+}
+
+/**
+ * Limiteur de débit.
+ * - Utilise Upstash Redis REST si UPSTASH_REDIS_REST_URL/TOKEN sont définis (multi-instance).
+ * - Sinon fallback mémoire (instance Node unique).
+ */
+export async function rateLimit(key: string, limit: number, windowMs: number): Promise<void> {
+  let allowed: boolean;
+  try {
+    const shared = await rateLimitUpstash(key, limit, windowMs);
+    allowed = shared ?? rateLimitMemory(key, limit, windowMs);
+  } catch {
+    // Ne pas bloquer l'API si le store partagé est indisponible : fallback mémoire.
+    allowed = rateLimitMemory(key, limit, windowMs);
   }
 
-  pruneBuckets(now);
+  if (!allowed) {
+    throw new ApiError(429, 'Trop de tentatives. Réessayez dans quelques minutes.', {
+      retryAfterMs: windowMs,
+    });
+  }
 }
 
 function pruneBuckets(now: number): void {
@@ -89,7 +130,7 @@ function pruneBuckets(now: number): void {
   }
 }
 
-/** Visible pour les tests : remet le limiteur à zéro. */
+/** Visible pour les tests : remet le limiteur mémoire à zéro. */
 export function resetRateLimit(): void {
   buckets.clear();
 }
@@ -112,7 +153,12 @@ export async function runApi(
     return await handler();
   } catch (error) {
     if (error instanceof ApiError) {
-      return json({ error: error.message, details: error.details }, { status: error.status });
+      const headers: Record<string, string> = {};
+      const retry = (error.details as { retryAfterMs?: unknown } | undefined)?.retryAfterMs;
+      if (error.status === 429 && typeof retry === 'number' && Number.isFinite(retry)) {
+        headers['Retry-After'] = String(Math.max(1, Math.ceil(retry / 1000)));
+      }
+      return json({ error: error.message, details: error.details }, { status: error.status, headers });
     }
 
     if (error instanceof ZodError) {

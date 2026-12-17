@@ -30,12 +30,12 @@ test('clientIp lit x-forwarded-for en priorité', () => {
   assert.equal(clientIp(request), '1.2.3.4');
 });
 
-test('rateLimit bloque après la limite', () => {
+test('rateLimit bloque après la limite', async () => {
   resetRateLimit();
   const key = 'test:login:ip';
-  rateLimit(key, 2, 60_000);
-  rateLimit(key, 2, 60_000);
-  assert.throws(
+  await rateLimit(key, 2, 60_000);
+  await rateLimit(key, 2, 60_000);
+  await assert.rejects(
     () => rateLimit(key, 2, 60_000),
     (error: unknown) => {
       return error instanceof ApiError && error.status === 429;

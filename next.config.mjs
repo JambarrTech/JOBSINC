@@ -21,6 +21,7 @@ const contentSecurityPolicy = [
   `connect-src 'self'${isDev ? ' ws: wss:' : ''}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
+  ...(isDev ? [] : ['upgrade-insecure-requests']),
 ].join('; ');
 
 const securityHeaders = [

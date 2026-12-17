@@ -6,7 +6,7 @@ import { postSchema } from '@/lib/validation/schemas';
 export async function POST(request: Request) {
   return runApi(request, async () => {
     const user = await requireApiSession(['CANDIDATE', 'COMPANY']);
-    rateLimit(`post:${user.id}:${clientIp(request)}`, 15, 24 * 60 * 60 * 1000);
+    await rateLimit(`post:${user.id}:${clientIp(request)}`, 15, 24 * 60 * 60 * 1000);
 
     if (user.role === 'COMPANY' && user.company?.status !== 'VERIFIED') {
       throw new ApiError(403, 'Le compte entreprise doit être validé pour publier.');

@@ -6,7 +6,7 @@ import { activitySchema } from '@/lib/validation/schemas';
 export async function POST(request: Request) {
   return runApi(request, async () => {
     const { user, companyId } = await requireVerifiedCompany();
-    rateLimit(`activity:${user.id}:${clientIp(request)}`, 20, 24 * 60 * 60 * 1000);
+    await rateLimit(`activity:${user.id}:${clientIp(request)}`, 20, 24 * 60 * 60 * 1000);
 
     const data = await parseBody(request, activitySchema);
 

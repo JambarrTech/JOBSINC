@@ -50,7 +50,7 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   return runApi(request, async () => {
     const { user, companyId } = await requireVerifiedCompany();
-    rateLimit(`offer:create:${user.id}:${clientIp(request)}`, 20, 24 * 60 * 60 * 1000);
+    await rateLimit(`offer:create:${user.id}:${clientIp(request)}`, 20, 24 * 60 * 60 * 1000);
 
     const data = await parseBody(request, offerSchema);
     const offer = await db().offer.create({
