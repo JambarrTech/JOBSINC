@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/auth/session';
-import { Button } from '@/components/ui';
+import { Button, PageContainer } from '@/components/ui';
 import { CompanyOfferItem } from '@/features/company/components/CompanyOfferItem';
 import { formatDate, initialsFor, offerTypeLabels } from '@/lib/format';
 
@@ -44,8 +44,7 @@ export async function CompanyDashboardPage() {
   return (
     <>
       <section style={{ background: 'var(--color-primary-soft)' }}>
-        <div
-          className="container"
+        <PageContainer
           style={{
             paddingTop: 'clamp(32px, 6vw, 48px)',
             paddingBottom: 'clamp(32px, 6vw, 48px)',
@@ -83,10 +82,10 @@ export async function CompanyDashboardPage() {
               Nouvelle publication
             </Button>
           </div>
-        </div>
+        </PageContainer>
       </section>
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         style={{
           marginTop: 'clamp(32px, 5vw, 48px)',
           display: 'flex',
@@ -238,7 +237,7 @@ export async function CompanyDashboardPage() {
             </ul>
           )}
         </aside>
-      </section>
+      </PageContainer>
     </>
   );
 }

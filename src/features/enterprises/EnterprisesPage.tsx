@@ -1,5 +1,5 @@
-import Link from 'next/link';
-import { Badge, Button, Pill } from '@/components/ui';
+﻿import Link from 'next/link';
+import { Badge, Button, PageContainer, Pill } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { routes } from '@/lib/routes';
 import {
@@ -18,34 +18,34 @@ import { TestimonialCard } from './components/TestimonialCard';
 
 const previewOffers = [
   {
-    title: 'Chargé(e) de clientèle',
-    meta: 'CDI · Dakar',
-    status: 'Publiée',
+    title: 'ChargÃ©(e) de clientÃ¨le',
+    meta: 'CDI Â· Dakar',
+    status: 'PubliÃ©e',
     tone: 'solid' as const,
   },
   {
     title: 'Stagiaire marketing digital',
-    meta: 'Stage · Saint-Louis',
-    status: 'Publiée',
+    meta: 'Stage Â· Saint-Louis',
+    status: 'PubliÃ©e',
     tone: 'solid' as const,
   },
   {
-    title: 'Développeur web junior',
-    meta: 'Alternance · Dakar',
+    title: 'DÃ©veloppeur web junior',
+    meta: 'Alternance Â· Dakar',
     status: 'Brouillon',
     tone: 'neutral' as const,
   },
 ];
 
 const previewCandidates = [
-  { name: 'A. Ndiaye', role: 'Chargé(e) de clientèle', status: 'Nouveau', tone: 'soft' as const },
+  { name: 'A. Ndiaye', role: 'ChargÃ©(e) de clientÃ¨le', status: 'Nouveau', tone: 'soft' as const },
   {
     name: 'M. Diop',
     role: 'Stagiaire marketing digital',
     status: 'Entretien',
     tone: 'solid' as const,
   },
-  { name: 'F. Sow', role: 'Développeur web junior', status: 'À étudier', tone: 'neutral' as const },
+  { name: 'F. Sow', role: 'DÃ©veloppeur web junior', status: 'Ã€ Ã©tudier', tone: 'neutral' as const },
 ];
 
 export function EnterprisesPage() {
@@ -53,8 +53,8 @@ export function EnterprisesPage() {
     <>
       {/* 1. Hero */}
       <section style={{ background: 'var(--color-primary-soft)' }}>
-        <div
-          className="container"
+        <PageContainer
+          as="div"
           style={{
             paddingTop: 'clamp(40px, 8vw, 72px)',
             paddingBottom: 'clamp(40px, 8vw, 72px)',
@@ -76,7 +76,7 @@ export function EnterprisesPage() {
                 marginBottom: 16,
               }}
             >
-              Pour les recruteurs au Sénégal
+              Pour les recruteurs au SÃ©nÃ©gal
             </p>
             <h1
               style={{
@@ -86,7 +86,7 @@ export function EnterprisesPage() {
                 lineHeight: 1.06,
               }}
             >
-              Recrutez des talents vérifiés au Sénégal
+              Recrutez des talents vÃ©rifiÃ©s au SÃ©nÃ©gal
             </h1>
             <p
               style={{
@@ -97,23 +97,23 @@ export function EnterprisesPage() {
                 color: 'var(--color-ink-soft)',
               }}
             >
-              Publiez vos offres, recevez des candidatures qualifiées et gérez vos recrutements
+              Publiez vos offres, recevez des candidatures qualifiÃ©es et gÃ©rez vos recrutements
               depuis un espace entreprise simple et fiable.
             </p>
             <div style={{ marginTop: 28, display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-              <Button href={routes.signup}>Créer un compte entreprise</Button>
+              <Button href={routes.signup}>CrÃ©er un compte entreprise</Button>
               <Button href={routes.offers} variant="outline">
-                Voir les offres publiées
+                Voir les offres publiÃ©es
               </Button>
             </div>
             <p className="text-muted" style={{ marginTop: 16, fontSize: 14, fontWeight: 500 }}>
-              Inscription gratuite · Validation sous 48 h
+              Inscription gratuite Â· Validation sous 48 h
             </p>
           </div>
 
           <div
             className="card"
-            aria-label="Aperçu des avantages"
+            aria-label="AperÃ§u des avantages"
             style={{ padding: 24, maxWidth: 520, justifySelf: 'stretch' }}
           >
             <p style={{ fontSize: 14, fontWeight: 700, color: 'var(--color-primary-dark)' }}>
@@ -130,9 +130,9 @@ export function EnterprisesPage() {
               }}
             >
               {[
-                'Un badge « Entreprise vérifiée » après contrôle du NINEA',
-                'Des offres visibles auprès de candidats au Sénégal',
-                'Un suivi clair des candidatures reçues',
+                'Un badge Â« Entreprise vÃ©rifiÃ©e Â» aprÃ¨s contrÃ´le du NINEA',
+                'Des offres visibles auprÃ¨s de candidats au SÃ©nÃ©gal',
+                'Un suivi clair des candidatures reÃ§ues',
               ].map((item) => (
                 <li key={item} style={{ display: 'flex', gap: 12, alignItems: 'flex-start' }}>
                   <svg
@@ -157,12 +157,12 @@ export function EnterprisesPage() {
               ))}
             </ul>
           </div>
-        </div>
+        </PageContainer>
       </section>
 
       {/* 3. Pourquoi JobsInc */}
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         aria-labelledby="pourquoi-jobsinc"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
@@ -171,8 +171,8 @@ export function EnterprisesPage() {
             Pourquoi recruter avec JobsInc
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
-            Un espace pensé pour les recruteurs : fiable pour les candidats, simple pour vos
-            équipes.
+            Un espace pensÃ© pour les recruteurs : fiable pour les candidats, simple pour vos
+            Ã©quipes.
           </p>
         </div>
         <ul
@@ -183,19 +183,19 @@ export function EnterprisesPage() {
             <BenefitCard key={benefit.title} {...benefit} />
           ))}
         </ul>
-      </section>
+      </PageContainer>
 
-      {/* 4. Comment ça marche */}
-      <section
-        className="container"
+      {/* 4. Comment Ã§a marche */}
+      <PageContainer
+        as="section"
         aria-labelledby="comment-ca-marche"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
         <h2 id="comment-ca-marche" style={{ fontSize: 32, fontWeight: 700 }}>
-          Comment ça marche
+          Comment Ã§a marche
         </h2>
         <p className="text-muted" style={{ marginTop: 10, maxWidth: 680, lineHeight: 1.75 }}>
-          Trois étapes pour publier votre première offre et commencer à recevoir des candidatures.
+          Trois Ã©tapes pour publier votre premiÃ¨re offre et commencer Ã  recevoir des candidatures.
         </p>
         <ol
           style={{
@@ -211,11 +211,11 @@ export function EnterprisesPage() {
             <StepCard key={step.title} {...step} number={index + 1} />
           ))}
         </ol>
-      </section>
+      </PageContainer>
 
       {/* 5. Ce que vous pouvez publier */}
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         aria-labelledby="publier"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
@@ -232,7 +232,7 @@ export function EnterprisesPage() {
               Ce que vous pouvez publier
             </h2>
             <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75, maxWidth: 560 }}>
-              Un seul espace pour tous vos besoins : recrutement, stages et actions d’employabilité.
+              Un seul espace pour tous vos besoins : recrutement, stages et actions dâ€™employabilitÃ©.
             </p>
             <div style={{ marginTop: 20, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {publishTypes.map((type) => (
@@ -260,11 +260,11 @@ export function EnterprisesPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </PageContainer>
 
-      {/* 6. Aperçu de l'espace entreprise */}
-      <section
-        className="container"
+      {/* 6. AperÃ§u de l'espace entreprise */}
+      <PageContainer
+        as="section"
         aria-labelledby="apercu-espace"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
@@ -273,7 +273,7 @@ export function EnterprisesPage() {
             Un espace entreprise clair et pratique
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
-            Retrouvez vos offres, les candidatures reçues et leur statut en un coup d’œil.
+            Retrouvez vos offres, les candidatures reÃ§ues et leur statut en un coup dâ€™Å“il.
           </p>
         </div>
 
@@ -301,10 +301,10 @@ export function EnterprisesPage() {
             <div>
               <p style={{ fontWeight: 700 }}>Tableau de bord entreprise</p>
               <p className="text-muted" style={{ fontSize: 13, marginTop: 2 }}>
-                Aperçu de votre espace
+                AperÃ§u de votre espace
               </p>
             </div>
-            <Badge tone="soft">Entreprise vérifiée</Badge>
+            <Badge tone="soft">Entreprise vÃ©rifiÃ©e</Badge>
           </div>
 
           <div
@@ -376,7 +376,7 @@ export function EnterprisesPage() {
                   marginBottom: 12,
                 }}
               >
-                <h3 style={{ fontSize: 18, fontWeight: 700 }}>Candidatures récentes</h3>
+                <h3 style={{ fontSize: 18, fontWeight: 700 }}>Candidatures rÃ©centes</h3>
                 <span className="text-muted" style={{ fontSize: 13 }}>
                   Cette semaine
                 </span>
@@ -417,21 +417,21 @@ export function EnterprisesPage() {
             </div>
           </div>
         </div>
-      </section>
+      </PageContainer>
 
       {/* 7. Offres et tarifs */}
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         aria-labelledby="tarifs"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
         <div style={{ maxWidth: 700 }}>
           <h2 id="tarifs" style={{ fontSize: 32, fontWeight: 700 }}>
-            Un démarrage simple et gratuit
+            Un dÃ©marrage simple et gratuit
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
-            Créez votre compte et commencez à recruter pendant la phase de lancement. Des offres
-            payantes en FCFA pourront être proposées plus tard, selon vos besoins.
+            CrÃ©ez votre compte et commencez Ã  recruter pendant la phase de lancement. Des offres
+            payantes en FCFA pourront Ãªtre proposÃ©es plus tard, selon vos besoins.
           </p>
         </div>
         <div style={{ marginTop: 24 }}>
@@ -439,11 +439,11 @@ export function EnterprisesPage() {
             <PricingCard key={plan.name} {...plan} />
           ))}
         </div>
-      </section>
+      </PageContainer>
 
-      {/* 8. Témoignages */}
-      <section
-        className="container"
+      {/* 8. TÃ©moignages */}
+      <PageContainer
+        as="section"
         aria-labelledby="temoignages"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
@@ -452,7 +452,7 @@ export function EnterprisesPage() {
             Ils recrutent avec JobsInc
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
-            Témoignages d’illustration (exemples) — retours représentatifs des recruteurs que nous
+            TÃ©moignages dâ€™illustration (exemples) â€” retours reprÃ©sentatifs des recruteurs que nous
             accompagnons.
           </p>
         </div>
@@ -466,7 +466,7 @@ export function EnterprisesPage() {
         </ul>
         <div style={{ marginTop: 28 }}>
           <p className="text-muted" style={{ fontSize: 14, marginBottom: 12 }}>
-            Exemples d’entreprises accompagnées (données fictives)
+            Exemples dâ€™entreprises accompagnÃ©es (donnÃ©es fictives)
           </p>
           <ul
             style={{
@@ -499,26 +499,26 @@ export function EnterprisesPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </PageContainer>
 
       {/* 9. FAQ */}
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         aria-labelledby="faq-entreprises"
         style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}
       >
         <h2 id="faq-entreprises" style={{ fontSize: 32, fontWeight: 700 }}>
-          Questions fréquentes
+          Questions frÃ©quentes
         </h2>
         <div style={{ marginTop: 24, borderBottom: '1px solid var(--color-border)' }}>
           {enterpriseFaqs.map((item) => (
             <FaqItem key={item.question} {...item} />
           ))}
         </div>
-      </section>
+      </PageContainer>
 
       {/* 10. CTA final */}
-      <section className="container" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
+      <PageContainer as="section" style={{ marginTop: 'clamp(48px, 9vw, 88px)' }}>
         <div
           style={{
             background: 'var(--color-primary-soft)',
@@ -533,7 +533,7 @@ export function EnterprisesPage() {
           }}
         >
           <div style={{ maxWidth: 640 }}>
-            <h2 style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.2 }}>Prêt à recruter ?</h2>
+            <h2 style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.2 }}>PrÃªt Ã  recruter ?</h2>
             <p
               style={{
                 marginTop: 12,
@@ -542,15 +542,15 @@ export function EnterprisesPage() {
                 color: 'var(--color-ink-soft)',
               }}
             >
-              Créez votre compte entreprise, faites valider votre NINEA et publiez votre première
+              CrÃ©ez votre compte entreprise, faites valider votre NINEA et publiez votre premiÃ¨re
               offre en toute confiance.
             </p>
           </div>
-          <Button href={routes.signup}>Créer un compte entreprise</Button>
+          <Button href={routes.signup}>CrÃ©er un compte entreprise</Button>
         </div>
-      </section>
+      </PageContainer>
 
-      <div className="container" style={{ marginTop: 24 }}>
+      <PageContainer style={{ marginTop: 24 }}>
         <p className="text-muted" style={{ fontSize: 14 }}>
           Vous cherchez un emploi ?{' '}
           <Link
@@ -561,10 +561,16 @@ export function EnterprisesPage() {
               textUnderlineOffset: 3,
             }}
           >
-            Voir les offres publiées
+            Voir les offres publiÃ©es
           </Link>
         </p>
-      </div>
+      </PageContainer>
     </>
   );
 }
+
+
+
+
+
+

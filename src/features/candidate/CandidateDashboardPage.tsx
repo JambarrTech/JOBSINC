@@ -1,7 +1,7 @@
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { Button } from '@/components/ui';
+import { Button, PageContainer } from '@/components/ui';
 import { ApplicationItem } from '@/features/candidate/components/ApplicationItem';
 import { UpcomingActivityItem } from '@/features/candidate/components/UpcomingActivityItem';
 import {
@@ -60,8 +60,7 @@ export async function CandidateDashboardPage() {
   return (
     <>
       <section style={{ background: 'var(--color-primary-soft)' }}>
-        <div
-          className="container"
+        <PageContainer
           style={{
             paddingTop: 'clamp(32px, 6vw, 48px)',
             paddingBottom: 'clamp(32px, 6vw, 48px)',
@@ -79,10 +78,10 @@ export async function CandidateDashboardPage() {
             <p style={{ marginTop: 8, fontSize: 18 }}>Voici où en sont vos candidatures.</p>
           </div>
           <Button href={routes.offers}>Voir les offres</Button>
-        </div>
+        </PageContainer>
       </section>
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         style={{
           marginTop: 'clamp(32px, 5vw, 48px)',
           display: 'flex',
@@ -235,7 +234,7 @@ export async function CandidateDashboardPage() {
             Modifier mon profil
           </Button>
         </aside>
-      </section>
+      </PageContainer>
     </>
   );
 }

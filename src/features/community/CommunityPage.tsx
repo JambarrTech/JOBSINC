@@ -1,7 +1,7 @@
-import { routes } from '@/lib/routes';
+﻿import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { Button, Chip } from '@/components/ui';
+import { Button, Chip, PageContainer } from '@/components/ui';
 import { HackathonCard } from '@/features/community/components/HackathonCard';
 import { PostCard } from '@/features/community/components/PostCard';
 import { initialsFor, postCategoryLabels, relativeTime, formatDateLong } from '@/lib/format';
@@ -48,22 +48,22 @@ export async function CommunityPage({
   return (
     <>
       <section style={{ background: 'var(--color-primary-soft)' }}>
-        <div
-          className="container"
+        <PageContainer
+          as="div"
           style={{
             paddingTop: 'clamp(32px, 6vw, 56px)',
             paddingBottom: 'clamp(32px, 6vw, 56px)',
           }}
         >
-          <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>Communauté</h1>
+          <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>CommunautÃ©</h1>
           <p style={{ maxWidth: 620, marginTop: 16, fontSize: 'clamp(15px, 2.5vw, 18px)' }}>
-            Forums, projets et hackathons. Candidats et entreprises échangent dans un cadre
-            pédagogique et professionnel.
+            Forums, projets et hackathons. Candidats et entreprises Ã©changent dans un cadre
+            pÃ©dagogique et professionnel.
           </p>
-        </div>
+        </PageContainer>
       </section>
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         style={{
           marginTop: 'clamp(32px, 5vw, 48px)',
           display: 'flex',
@@ -74,7 +74,7 @@ export async function CommunityPage({
       >
         <div style={{ flex: '2 1 520px', minWidth: 0 }}>
           <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 700 }}>
-            Discussions récentes
+            Discussions rÃ©centes
           </h2>
           <div style={{ marginTop: 16, display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <Chip
@@ -126,7 +126,7 @@ export async function CommunityPage({
                   kind={post.author.role === 'COMPANY' ? 'company' : 'candidate'}
                   initials={initialsFor(post.author.name)}
                   title={post.title}
-                  meta={`${post.author.name} · ${postCategoryLabels[post.category] ?? post.category} · ${relativeTime(post.createdAt)}`}
+                  meta={`${post.author.name} Â· ${postCategoryLabels[post.category] ?? post.category} Â· ${relativeTime(post.createdAt)}`}
                   replies=""
                 />
               ))}
@@ -135,18 +135,18 @@ export async function CommunityPage({
         </div>
         <aside style={{ flex: '1 1 320px', minWidth: 0 }}>
           <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 700 }}>
-            Hackathons à venir
+            Hackathons Ã  venir
           </h2>
           {hackathons.length === 0 ? (
             <p className="text-muted" style={{ marginTop: 16 }}>
-              Aucun hackathon à venir.
+              Aucun hackathon Ã  venir.
             </p>
           ) : (
             hackathons.map((h) => (
               <HackathonCard
                 key={h.id}
                 title={h.title}
-                details={`${formatDateLong(h.date)} · ${h.location} · ${h.company.name}`}
+                details={`${formatDateLong(h.date)} Â· ${h.location} Â· ${h.company.name}`}
               />
             ))
           )}
@@ -158,14 +158,15 @@ export async function CommunityPage({
               padding: 'clamp(16px, 4vw, 24px)',
             }}
           >
-            <h3 style={{ fontSize: 20, fontWeight: 700 }}>Une question, un projet à montrer ?</h3>
-            <p style={{ marginTop: 8 }}>Publiez dans la communauté. Un compte est nécessaire.</p>
+            <h3 style={{ fontSize: 20, fontWeight: 700 }}>Une question, un projet Ã  montrer ?</h3>
+            <p style={{ marginTop: 8 }}>Publiez dans la communautÃ©. Un compte est nÃ©cessaire.</p>
             <Button href={newPostHref} style={{ marginTop: 16 }}>
               Nouvelle publication
             </Button>
           </div>
         </aside>
-      </section>
+      </PageContainer>
     </>
   );
 }
+
