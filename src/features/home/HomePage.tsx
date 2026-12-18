@@ -110,7 +110,7 @@ export async function HomePage() {
               textUnderlineOffset: 4,
             }}
           >
-            Voir toutes les offres
+            Voir plus
           </Link>
         </div>
         {offers.length === 0 ? (
