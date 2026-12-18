@@ -1,4 +1,4 @@
-﻿import Link from 'next/link';
+import Link from 'next/link';
 import { Badge, Button, PageContainer, Pill } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { routes } from '@/lib/routes';
@@ -195,7 +195,7 @@ export function EnterprisesPage() {
           Comment Ã§a marche
         </h2>
         <p className="text-muted" style={{ marginTop: 10, maxWidth: 680, lineHeight: 1.75 }}>
-          Trois Ã©tapes pour publier votre premiÃ¨re offre et commencer Ã  recevoir des candidatures.
+          Trois étapes pour publier votre première offre et commencer Ã  recevoir des candidatures.
         </p>
         <ol
           style={{
@@ -430,7 +430,7 @@ export function EnterprisesPage() {
             Un dÃ©marrage simple et gratuit
           </h2>
           <p className="text-muted" style={{ marginTop: 10, lineHeight: 1.75 }}>
-            CrÃ©ez votre compte et commencez Ã  recruter pendant la phase de lancement. Des offres
+            Créez votre compte et commencez Ã  recruter pendant la phase de lancement. Des offres
             payantes en FCFA pourront Ãªtre proposÃ©es plus tard, selon vos besoins.
           </p>
         </div>
@@ -533,7 +533,7 @@ export function EnterprisesPage() {
           }}
         >
           <div style={{ maxWidth: 640 }}>
-            <h2 style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.2 }}>PrÃªt Ã  recruter ?</h2>
+            <h2 style={{ fontSize: 32, fontWeight: 700, lineHeight: 1.2 }}>PrÃªt Ã  recruter ?</h2>
             <p
               style={{
                 marginTop: 12,
@@ -542,7 +542,7 @@ export function EnterprisesPage() {
                 color: 'var(--color-ink-soft)',
               }}
             >
-              CrÃ©ez votre compte entreprise, faites valider votre NINEA et publiez votre premiÃ¨re
+              Créez votre compte entreprise, faites valider votre NINEA et publiez votre premiÃ¨re
               offre en toute confiance.
             </p>
           </div>

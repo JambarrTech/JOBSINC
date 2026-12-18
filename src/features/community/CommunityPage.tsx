@@ -1,4 +1,4 @@
-﻿import { routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
 import { Button, Chip, PageContainer } from '@/components/ui';
@@ -135,11 +135,11 @@ export async function CommunityPage({
         </div>
         <aside style={{ flex: '1 1 320px', minWidth: 0 }}>
           <h2 style={{ fontSize: 'clamp(22px, 3.5vw, 28px)', fontWeight: 700 }}>
-            Hackathons Ã  venir
+            Hackathons Ã  venir
           </h2>
           {hackathons.length === 0 ? (
             <p className="text-muted" style={{ marginTop: 16 }}>
-              Aucun hackathon Ã  venir.
+              Aucun hackathon Ã  venir.
             </p>
           ) : (
             hackathons.map((h) => (
@@ -158,7 +158,7 @@ export async function CommunityPage({
               padding: 'clamp(16px, 4vw, 24px)',
             }}
           >
-            <h3 style={{ fontSize: 20, fontWeight: 700 }}>Une question, un projet Ã  montrer ?</h3>
+            <h3 style={{ fontSize: 20, fontWeight: 700 }}>Une question, un projet Ã  montrer ?</h3>
             <p style={{ marginTop: 8 }}>Publiez dans la communautÃ©. Un compte est nÃ©cessaire.</p>
             <Button href={newPostHref} style={{ marginTop: 16 }}>
               Nouvelle publication
