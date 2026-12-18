@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/auth/session';
-import { Badge, Button, Monogram } from '@/components/ui';
+import { Badge, Button, Monogram, PageContainer } from '@/components/ui';
 import { ApplicationStatusSelect } from '@/features/company/components/ApplicationStatusSelect';
 import {
   applicationStatusLabels,
@@ -73,7 +73,7 @@ export async function ApplicationsPage({ searchParams }: { searchParams?: Search
   });
 
   return (
-    <section className="container" style={{ paddingTop: 32 }}>
+    <PageContainer as="section" style={{ paddingTop: 32 }}>
       <Link
         href={routes.company.dashboard}
         className="text-muted"
@@ -201,6 +201,6 @@ export async function ApplicationsPage({ searchParams }: { searchParams?: Search
           ) : null}
         </nav>
       ) : null}
-    </section>
+    </PageContainer>
   );
 }

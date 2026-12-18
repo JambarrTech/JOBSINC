@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { requireUser } from '@/lib/auth/session';
-import { Badge, Button, Monogram, Pill } from '@/components/ui';
+import { Badge, Button, Monogram, PageContainer, Pill } from '@/components/ui';
 import { ApplicationStatusSelect } from '@/features/company/components/ApplicationStatusSelect';
 import {
   applicationStatusLabels,
@@ -54,7 +54,7 @@ export async function ApplicantProfilePage({ searchParams }: { searchParams?: Se
   const candidate = application.candidate;
 
   return (
-    <section className="container" style={{ paddingTop: 32 }}>
+    <PageContainer as="section" style={{ paddingTop: 32 }}>
       <div style={{ maxWidth: 760 }}>
         <Link
           href={routes.company.applications}
@@ -158,6 +158,6 @@ export async function ApplicantProfilePage({ searchParams }: { searchParams?: Se
           </p>
         </div>
       </div>
-    </section>
+    </PageContainer>
   );
 }

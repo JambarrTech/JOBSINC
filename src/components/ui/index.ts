@@ -9,6 +9,7 @@ export { Field } from './Field';
 export { FavoriteButton } from './FavoriteButton';
 export { FormFeedback } from './FormFeedback';
 export { Monogram } from './Monogram';
+export { PageContainer } from './PageContainer';
 export { PageTransition } from './PageTransition';
 export { Pill } from './Pill';
 export { Reveal } from './Reveal';

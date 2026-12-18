@@ -1,13 +1,13 @@
 import { routes } from '@/lib/routes';
-import { Badge, Button } from '@/components/ui';
+import { Badge, Button, PageContainer } from '@/components/ui';
 
 export function CompanyPendingPage() {
   return (
     <>
-      <section
-        className="container"
-        style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
-      >
+    <PageContainer
+      as="section"
+      style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
+    >
         <div style={{ width: '100%', maxWidth: 560 }}>
           <Badge tone="soft">En attente de vérification</Badge>
           <h1
@@ -104,7 +104,7 @@ export function CompanyPendingPage() {
             </Button>
           </div>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

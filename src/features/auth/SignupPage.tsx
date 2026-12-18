@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/auth/session';
 import { homeForUser } from '@/lib/auth/types';
+import { PageContainer } from '@/components/ui';
 import { CandidateSignupForm, CompanySignupForm } from './SignupForms';
 
 export async function SignupPage() {
@@ -9,7 +10,7 @@ export async function SignupPage() {
 
   return (
     <>
-      <section className="container" style={{ paddingTop: 'clamp(32px, 6vw, 48px)' }}>
+      <PageContainer as="section" style={{ paddingTop: 'clamp(32px, 6vw, 48px)' }}>
         <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>Créer un compte</h1>
         <p className="text-muted" style={{ marginTop: 12, fontSize: 18 }}>
           Choisissez votre profil. Vous arrivez ensuite directement dans votre espace.
@@ -48,7 +49,7 @@ export async function SignupPage() {
             <CompanySignupForm />
           </div>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

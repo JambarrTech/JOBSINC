@@ -1,11 +1,11 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
-import { Button, Field } from '@/components/ui';
+import { Button, Field, PageContainer } from '@/components/ui';
 
 export function CandidateProfilePage() {
   return (
     <>
-      <section className="container" style={{ paddingTop: 32 }}>
+      <PageContainer as="section" style={{ paddingTop: 32 }}>
         <div style={{ maxWidth: 720 }}>
           <Link
             href={routes.candidate.dashboard}
@@ -58,7 +58,7 @@ export function CandidateProfilePage() {
             </div>
           </div>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

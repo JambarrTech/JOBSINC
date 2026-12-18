@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Avatar, Button } from '@/components/ui';
+import { Avatar, Button, PageContainer } from '@/components/ui';
 import { LogoutButton } from '@/components/auth/LogoutButton';
 import { candidateNav, companyNav, isActivePath, visitorNav } from '@/lib/navigation';
 import { routes } from '@/lib/routes';
@@ -73,7 +73,7 @@ export function SiteHeader({
 
   return (
     <header ref={rootRef} className={`site-header${canStick ? ' is-sticky' : ''}`}>
-      <div className="container site-header__inner">
+      <PageContainer as="div" className="site-header__inner">
         <Brand />
 
         <button
@@ -150,7 +150,7 @@ export function SiteHeader({
             </div>
           )}
         </div>
-      </div>
+      </PageContainer>
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import { db } from '@/lib/db';
-import { Button } from '@/components/ui';
+import { Button, PageContainer } from '@/components/ui';
 import { OfferCard } from '@/features/offers/components/OfferCard';
 import { initialsFor, offerTypeLabels, relativeTime } from '@/lib/format';
 
@@ -47,7 +47,7 @@ export async function OffersPage({
 
   return (
     <>
-      <section className="container" style={{ paddingTop: 'clamp(32px, 6vw, 48px)' }}>
+      <PageContainer as="section" style={{ paddingTop: 'clamp(32px, 6vw, 48px)' }}>
         <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>Offres</h1>
         <form
           method="get"
@@ -117,7 +117,7 @@ export async function OffersPage({
             ))}
           </ul>
         )}
-      </section>
+      </PageContainer>
     </>
   );
 }

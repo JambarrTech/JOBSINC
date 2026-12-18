@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { routes } from '@/lib/routes';
-import { Button, Field } from '@/components/ui';
+import { Button, Field, PageContainer } from '@/components/ui';
 import { FormFeedback } from '@/components/ui/FormFeedback';
 
 export function PublishActivityForm() {
@@ -52,7 +52,7 @@ export function PublishActivityForm() {
   }
 
   return (
-    <section className="container" style={{ paddingTop: 32 }}>
+    <PageContainer as="section" style={{ paddingTop: 32 }}>
       <div style={{ maxWidth: 720 }}>
         <Link
           href={routes.company.dashboard}
@@ -143,6 +143,6 @@ export function PublishActivityForm() {
           </div>
         </form>
       </div>
-    </section>
+    </PageContainer>
   );
 }

@@ -1,7 +1,7 @@
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
 import { getSession } from '@/lib/auth/session';
-import { Button, Chip } from '@/components/ui';
+import { Button, Chip, PageContainer } from '@/components/ui';
 import { ActivityCard } from '@/features/employability/components/ActivityCard';
 import { activityTypeLabels } from '@/lib/format';
 
@@ -53,8 +53,8 @@ export async function EmployabilityPage({
   return (
     <>
       <section style={{ background: 'var(--color-primary-soft)' }}>
-        <div
-          className="container"
+        <PageContainer
+          as="div"
           style={{ paddingTop: 'clamp(28px, 5vw, 56px)', paddingBottom: 'clamp(28px, 5vw, 56px)' }}
         >
           <p
@@ -90,11 +90,11 @@ export async function EmployabilityPage({
             Ateliers, formations et job datings publiés par les entreprises pour préparer votre
             entrée dans le monde du travail.
           </p>
-        </div>
+        </PageContainer>
       </section>
 
-      <section
-        className="container"
+      <PageContainer
+        as="section"
         style={{ marginTop: 'clamp(28px, 4vw, 48px)' }}
         aria-labelledby="activities-heading"
       >
@@ -206,9 +206,12 @@ export async function EmployabilityPage({
             })}
           </ul>
         )}
-      </section>
+      </PageContainer>
 
-      <section className="container" style={{ marginTop: 'clamp(40px, 6vw, 80px)' }}>
+      <PageContainer
+        as="section"
+        style={{ marginTop: 'clamp(40px, 6vw, 80px)' }}
+      >
         <div
           style={{
             background: 'var(--color-primary-soft)',
@@ -241,7 +244,7 @@ export async function EmployabilityPage({
             <Button href={routes.company.publishActivity}>Publier une activité</Button>
           </div>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

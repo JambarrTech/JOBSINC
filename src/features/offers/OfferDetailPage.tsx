@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
-import { Badge, Button, Monogram, Pill, VerifiedBadge } from '@/components/ui';
+import { Badge, Button, Monogram, PageContainer, Pill, VerifiedBadge } from '@/components/ui';
 import type { SessionUser } from '@/lib/auth/types';
 import {
   applicationStatusLabels,
@@ -45,7 +45,7 @@ export function OfferDetailPage({
 
   return (
     <>
-      <section className="container" style={{ paddingTop: 32 }}>
+      <PageContainer as="section" style={{ paddingTop: 32 }}>
         <Link
           href={routes.offers}
           className="text-muted"
@@ -250,7 +250,7 @@ export function OfferDetailPage({
             </div>
           </aside>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

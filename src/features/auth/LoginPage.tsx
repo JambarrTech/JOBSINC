@@ -4,6 +4,7 @@ import { routes } from '@/lib/routes';
 import { getSession } from '@/lib/auth/session';
 import { homeForUser } from '@/lib/auth/types';
 import { LoginForm } from './LoginForm';
+import { PageContainer } from '@/components/ui';
 
 export async function LoginPage() {
   const user = await getSession();
@@ -11,10 +12,10 @@ export async function LoginPage() {
 
   return (
     <>
-      <section
-        className="container"
-        style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
-      >
+    <PageContainer
+      as="section"
+      style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
+    >
         <div style={{ width: '100%', maxWidth: 440 }}>
           <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>Se connecter</h1>
           <p className="text-muted" style={{ marginTop: 8 }}>
@@ -67,7 +68,7 @@ export async function LoginPage() {
             </div>
           )}
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

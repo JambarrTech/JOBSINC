@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Button } from '@/components/ui';
 import { Brand, PageFrame } from '@/components/layout';
+import { PageContainer } from '@/components/ui';
 import { routes } from '@/lib/routes';
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PageFrame>
-      <section className="container status-page">
+      <PageContainer as="section" className="status-page">
         <div className="status-page__brand">
           <Brand />
         </div>
@@ -27,7 +28,7 @@ export default function NotFound() {
             Voir les offres
           </Button>
         </div>
-      </section>
+      </PageContainer>
     </PageFrame>
   );
 }

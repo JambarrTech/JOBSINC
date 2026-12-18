@@ -1,12 +1,13 @@
 import { ForgotPasswordForm } from './ForgotPasswordForm';
+import { PageContainer } from '@/components/ui';
 
 export function ForgotPasswordPage() {
   return (
     <>
-      <section
-        className="container"
-        style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
-      >
+    <PageContainer
+      as="section"
+      style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
+    >
         <div style={{ width: '100%', maxWidth: 440 }}>
           <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>
             Mot de passe oublié
@@ -27,7 +28,7 @@ export function ForgotPasswordPage() {
             <ForgotPasswordForm />
           </div>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

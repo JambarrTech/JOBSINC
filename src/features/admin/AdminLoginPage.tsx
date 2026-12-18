@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { routes } from '@/lib/routes';
 import { getSession } from '@/lib/auth/session';
 import { Badge } from '@/components/ui';
+import { PageContainer } from '@/components/ui';
 import { LoginForm } from '@/features/auth/LoginForm';
 
 export async function AdminLoginPage() {
@@ -11,10 +12,10 @@ export async function AdminLoginPage() {
 
   return (
     <>
-      <section
-        className="container"
-        style={{ paddingTop: 'clamp(32px, 6vw, 64px)', display: 'flex', justifyContent: 'center' }}
-      >
+    <PageContainer
+      as="section"
+      style={{ paddingTop: 'clamp(32px, 6vw, 64px)', display: 'flex', justifyContent: 'center' }}
+    >
         <div style={{ width: '100%', maxWidth: 440 }}>
           <div
             style={{
@@ -73,7 +74,7 @@ export async function AdminLoginPage() {
             </Link>
           </p>
         </div>
-      </section>
+      </PageContainer>
     </>
   );
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
 import { db } from '@/lib/db';
-import { Button, Reveal, StatCard } from '@/components/ui';
+import { Button, PageContainer, Reveal, StatCard } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
 import { OfferCard } from '@/features/offers/components/OfferCard';
@@ -34,8 +34,8 @@ export async function HomePage() {
   return (
     <>
       <section style={{ background: 'var(--color-primary)' }}>
-        <div
-          className="container"
+        <PageContainer
+          as="div"
           style={{
             paddingTop: 'clamp(48px, 9vw, 80px)',
             paddingBottom: 'clamp(56px, 10vw, 112px)',
@@ -57,10 +57,13 @@ export async function HomePage() {
               sans intermédiaire.
             </p>
           </Reveal>
-        </div>
+        </PageContainer>
       </section>
 
-      <div className="container" style={{ position: 'relative', marginTop: -36, marginBottom: 32 }}>
+      <PageContainer
+        as="div"
+        style={{ position: 'relative', marginTop: -36, marginBottom: 32 }}
+      >
         <form
           action={routes.offers}
           method="get"
@@ -85,9 +88,9 @@ export async function HomePage() {
             Rechercher
           </Button>
         </form>
-      </div>
+      </PageContainer>
 
-      <section className="container" style={{ marginTop: 'clamp(48px, 8vw, 80px)' }}>
+      <PageContainer as="section" style={{ marginTop: 'clamp(48px, 8vw, 80px)' }}>
         <div
           style={{
             display: 'flex',
@@ -135,38 +138,30 @@ export async function HomePage() {
             ))}
           </ul>
         )}
-      </section>
-      <section
-        className="container"
-        style={{
-          marginTop: 'clamp(56px, 9vw, 96px)',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%, 300px),1fr))',
-          gap: '40px 64px',
-        }}
-      >
-        <div>
+      </PageContainer>
+
+      <PageContainer as="section" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'space-between',
+            gap: 12,
+          }}
+        >
           <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700, lineHeight: 1.2 }}>
             Se former et se faire connaître
           </h2>
-          <p
-            style={{
-              marginTop: 16,
-              fontSize: 'clamp(15px, 2.5vw, 18px)',
-              color: 'var(--color-muted)',
-            }}
-          >
-            Entreprises et candidats publient des ateliers, des concours et des discussions.
-            Apprenez auprès de professionnels et montrez ce que vous savez faire.
-          </p>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
           {highlights.map((item) => (
             <HighlightItem key={item.title} {...item} />
           ))}
         </div>
-      </section>
-      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+      </PageContainer>
+
+      <PageContainer as="section" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>Comment ça marche</h2>
         <div
           style={{
@@ -193,8 +188,9 @@ export async function HomePage() {
             </div>
           </div>
         </div>
-      </section>
-      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+      </PageContainer>
+
+      <PageContainer as="section" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <h2 style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
           Questions fréquentes
         </h2>
@@ -203,8 +199,9 @@ export async function HomePage() {
             <FaqItem key={item.question} {...item} />
           ))}
         </div>
-      </section>
-      <section className="container" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
+      </PageContainer>
+
+      <PageContainer as="section" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
         <div
           style={{
             background: 'var(--color-primary-soft)',
@@ -226,9 +223,9 @@ export async function HomePage() {
           </div>
           <Button href={routes.signup}>Créer le compte entreprise</Button>
         </div>
-      </section>
+      </PageContainer>
 
-      <section className="container section-block" aria-labelledby="chiffres-title">
+      <PageContainer as="section" className="section-block" aria-labelledby="chiffres-title">
         <div className="section-block__heading">
           <h2 id="chiffres-title" className="section-block__title">JobsInc en chiffres</h2>
           <p className="section-block__subtitle">
@@ -240,10 +237,10 @@ export async function HomePage() {
             <StatCard key={stat.label} value={stat.value} label={stat.label} />
           ))}
         </div>
-      </section>
+      </PageContainer>
 
       <section className="partners-section" aria-labelledby="partners-title">
-        <div className="container">
+        <PageContainer>
           <h2 id="partners-title" style={{ fontSize: 'clamp(24px, 4vw, 32px)', fontWeight: 700 }}>
             Ils nous font confiance
           </h2>
@@ -257,7 +254,7 @@ export async function HomePage() {
           >
             Des entreprises et structures qui accompagnent l&apos;emploi des talents au Sénégal.
           </p>
-        </div>
+        </PageContainer>
         <div className="partners-marquee" aria-label="Partenaires">
           <div className="partners-track">
             {[...partners, ...partners].map((partner, index) => (

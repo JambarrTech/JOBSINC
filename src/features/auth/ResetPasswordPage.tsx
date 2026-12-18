@@ -1,12 +1,17 @@
 import Link from 'next/link';
 import { routes } from '@/lib/routes';
+import { PageContainer } from '@/components/ui';
 import { ResetPasswordForm } from './ResetPasswordForm';
 
 export function ResetPasswordPage({ token }: { token?: string }) {
   return (
-    <section
-      className="container"
-      style={{ paddingTop: 'clamp(32px, 6vw, 56px)', display: 'flex', justifyContent: 'center' }}
+    <PageContainer
+      as="section"
+      style={{
+        paddingTop: 'clamp(32px, 6vw, 56px)',
+        display: 'flex',
+        justifyContent: 'center',
+      }}
     >
       <div style={{ width: '100%', maxWidth: 440 }}>
         <h1 style={{ fontSize: 'clamp(28px, 5vw, 40px)', fontWeight: 800 }}>
@@ -42,6 +47,6 @@ export function ResetPasswordPage({ token }: { token?: string }) {
           )}
         </div>
       </div>
-    </section>
+    </PageContainer>
   );
 }

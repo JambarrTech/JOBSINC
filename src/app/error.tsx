@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { Button } from '@/components/ui';
 import { Brand, PageFrame } from '@/components/layout';
+import { PageContainer } from '@/components/ui';
 import { routes } from '@/lib/routes';
 
 export default function Error({ error, retry }: { error: unknown; retry: () => void }) {
@@ -20,7 +21,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
 
   return (
     <PageFrame>
-      <section className="container status-page">
+      <PageContainer as="section" className="status-page">
         <div className="status-page__brand">
           <Brand />
         </div>
@@ -38,7 +39,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
             Retour à l’accueil
           </Button>
         </div>
-      </section>
+      </PageContainer>
     </PageFrame>
   );
 }
