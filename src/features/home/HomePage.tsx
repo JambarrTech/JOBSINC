@@ -4,7 +4,7 @@ import { db } from '@/lib/db';
 import { Button, PageContainer, Reveal, StatCard } from '@/components/ui';
 import { FaqItem } from '@/features/home/components/FaqItem';
 import { HighlightItem } from '@/features/home/components/HighlightItem';
-import { OfferCard } from '@/features/offers/components/OfferCard';
+import { OffersCarousel } from '@/features/home/OffersCarousel';
 import { StepItem } from '@/features/home/components/StepItem';
 import { candidateSteps, companySteps, faqs, highlights, partners } from '@/data/home';
 import { initialsFor, offerTypeLabels, relativeTime } from '@/lib/format';
@@ -118,25 +118,21 @@ export async function HomePage() {
             Aucune offre publiée pour le moment. Revenez bientôt.
           </p>
         ) : (
-          <ul className="offers-scroll" aria-label="Dernières offres">
-            {offers.map((item, index) => (
-              <OfferCard
-                key={item.id}
-                id={item.id}
-                title={item.title}
-                type={item.type}
-                typeLabel={offerTypeLabels[item.type] ?? item.type}
-                city={item.city}
-                company={item.company.name}
-                initials={initialsFor(item.company.name)}
-                postedAgo={relativeTime(item.createdAt)}
-                verified={item.company.status === 'VERIFIED'}
-                createdAt={item.createdAt}
-                isClosed={item.status === 'CLOSED'}
-                delay={Math.min(index, 6) * 50}
-              />
-            ))}
-          </ul>
+          <OffersCarousel
+            offers={offers.map((item) => ({
+              id: item.id,
+              title: item.title,
+              type: item.type,
+              typeLabel: offerTypeLabels[item.type] ?? item.type,
+              city: item.city,
+              company: item.company.name,
+              initials: initialsFor(item.company.name),
+              postedAgo: relativeTime(item.createdAt),
+              verified: item.company.status === 'VERIFIED',
+              createdAt: item.createdAt.toISOString(),
+              isClosed: item.status === 'CLOSED',
+            }))}
+          />
         )}
       </PageContainer>
 
@@ -154,11 +150,11 @@ export async function HomePage() {
             Se former et se faire connaître
           </h2>
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <ul className="activity-highlights">
           {highlights.map((item) => (
             <HighlightItem key={item.title} {...item} />
           ))}
-        </div>
+        </ul>
       </PageContainer>
 
       <PageContainer as="section" style={{ marginTop: 'clamp(56px, 9vw, 96px)' }}>
