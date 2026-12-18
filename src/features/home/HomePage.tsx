@@ -16,7 +16,7 @@ export async function HomePage() {
         where: { status: 'PUBLISHED' },
         include: { company: { select: { name: true, status: true } } },
         orderBy: { createdAt: 'desc' },
-        take: 6,
+        take: 9,
       }),
       db().offer.count({ where: { status: 'PUBLISHED' } }),
       db().company.count({ where: { status: 'VERIFIED' } }),
@@ -131,6 +131,7 @@ export async function HomePage() {
               verified: item.company.status === 'VERIFIED',
               createdAt: item.createdAt.toISOString(),
               isClosed: item.status === 'CLOSED',
+              deadline: item.deadline?.toISOString() ?? null,
             }))}
           />
         )}
