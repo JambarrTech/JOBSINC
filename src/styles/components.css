@@ -467,29 +467,9 @@
 }
 .offers-scroll:focus-visible,
 .offers-carousel__nav:focus-visible,
-.offers-carousel__toggle:focus-visible,
 .offers-carousel__dot:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
-}
-.offers-carousel__toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-white);
-  color: var(--color-ink);
-  cursor: pointer;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-}
-.offers-carousel__toggle:hover {
-  border-color: rgba(255, 106, 0, 0.45);
-  color: var(--color-primary-dark);
 }
 .offers-carousel__dots {
   display: flex;

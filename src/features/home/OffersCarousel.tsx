@@ -1,7 +1,7 @@
-'use client';
+﻿"use client";
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { OfferCard, type OfferCardData } from '@/features/offers/components/OfferCard';
+import { useCallback, useEffect, useRef, useState } from "react";
+import { OfferCard, type OfferCardData } from "@/features/offers/components/OfferCard";
 
 function cardLeft(viewport: HTMLElement, card: HTMLElement) {
   return (
@@ -14,12 +14,10 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const resumeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pausedByInteractionRef = useRef(false);
-  const pausedByUserRef = useRef(false);
   const hiddenRef = useRef(false);
   const offscreenRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   const clearTimer = useCallback(() => {
     if (timerRef.current) {
@@ -37,7 +35,6 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
 
   const canAutoPlay = useCallback(
     () =>
-      !pausedByUserRef.current &&
       !pausedByInteractionRef.current &&
       !hiddenRef.current &&
       !offscreenRef.current &&
@@ -59,7 +56,7 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
       const next = current < 0 || current >= cards.length - 1 ? 0 : current + 1;
       viewport.scrollTo({
         left: cardLeft(viewport, cards[next]!),
-        behavior: reducedMotionRef.current ? 'auto' : 'smooth',
+        behavior: reducedMotionRef.current ? "auto" : "smooth",
       });
       setActiveIndex(next);
     }, 4000);
@@ -108,27 +105,27 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
     const clamped = Math.max(0, Math.min(index, cards.length - 1));
     viewport.scrollTo({
       left: cardLeft(viewport, cards[clamped]!),
-      behavior: reducedMotionRef.current ? 'auto' : 'smooth',
+      behavior: reducedMotionRef.current ? "auto" : "smooth",
     });
     setActiveIndex(clamped);
   }, []);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const updateMotion = () => {
       reducedMotionRef.current = motionQuery.matches;
       sync();
     };
     updateMotion();
-    motionQuery.addEventListener('change', updateMotion);
+    motionQuery.addEventListener("change", updateMotion);
 
     const onVisibility = () => {
-      hiddenRef.current = document.visibilityState === 'hidden';
+      hiddenRef.current = document.visibilityState === "hidden";
       sync();
     };
     onVisibility();
-    document.addEventListener('visibilitychange', onVisibility);
+    document.addEventListener("visibilitychange", onVisibility);
 
     const viewport = viewportRef.current;
     const observer = viewport
@@ -143,8 +140,8 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
     if (viewport && observer) observer.observe(viewport);
 
     return () => {
-      motionQuery.removeEventListener('change', updateMotion);
-      document.removeEventListener('visibilitychange', onVisibility);
+      motionQuery.removeEventListener("change", updateMotion);
+      document.removeEventListener("visibilitychange", onVisibility);
       observer?.disconnect();
       clearTimer();
       clearResume();
@@ -168,21 +165,9 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
       setActiveIndex(closest.index);
     };
 
-    viewport.addEventListener('scroll', updateActive, { passive: true });
-    return () => viewport.removeEventListener('scroll', updateActive);
+    viewport.addEventListener("scroll", updateActive, { passive: true });
+    return () => viewport.removeEventListener("scroll", updateActive);
   }, []);
-
-  function togglePlayback() {
-    pausedByUserRef.current = !pausedByUserRef.current;
-    setIsPaused(pausedByUserRef.current);
-    if (pausedByUserRef.current) {
-      clearTimer();
-      clearResume();
-    } else {
-      pausedByInteractionRef.current = false;
-    }
-    sync();
-  }
 
   function go(step: number) {
     pauseFromInteraction();
@@ -241,34 +226,14 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
       </div>
 
       <div className="offers-carousel__controls">
-        <button
-          type="button"
-          className="offers-carousel__toggle"
-          onClick={togglePlayback}
-          aria-label={isPaused ? 'Lancer le défilement automatique' : 'Mettre en pause le défilement automatique'}
-          aria-pressed={isPaused}
-        >
-          {isPaused ? (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M8 5l11 7-11 7V5Z" />
-            </svg>
-          ) : (
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <rect x="7" y="5" width="3" height="14" rx="1" />
-              <rect x="14" y="5" width="3" height="14" rx="1" />
-            </svg>
-          )}
-          <span>{isPaused ? 'Lecture' : 'Pause'}</span>
-        </button>
-
         <div className="offers-carousel__dots" aria-label="Position dans le carrousel">
           {offers.map((offer, index) => (
             <button
               key={offer.id}
               type="button"
-              className={`offers-carousel__dot${index === activeIndex ? ' is-active' : ''}`}
+              className={`offers-carousel__dot${index === activeIndex ? " is-active" : ""}`}
               aria-label={`Aller à l’offre ${index + 1}`}
-              aria-current={index === activeIndex ? 'true' : undefined}
+              aria-current={index === activeIndex ? "true" : undefined}
               onClick={() => {
                 pauseFromInteraction();
                 scrollToIndex(index);
