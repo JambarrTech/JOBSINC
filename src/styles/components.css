@@ -454,22 +454,9 @@
   gap: 14px;
   margin-top: 16px;
 }
-.offers-scroll:focus-visible,
-.offers-carousel__toggle:focus-visible {
+.offers-scroll:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
-}
-.offers-carousel__toggle {
-  min-width: 40px;
-  min-height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: var(--color-white);
-  color: var(--color-ink);
-  cursor: pointer;
-  font-size: 13px;
-  line-height: 1;
 }
 .offers-carousel__dots {
   display: flex;

@@ -4,17 +4,21 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { CompactOfferCard } from '@/features/home/components/CompactOfferCard';
 import type { OfferCardData } from '@/features/offers/components/OfferCard';
 
+function cardLeft(viewport: HTMLElement, card: HTMLElement) {
+  return (
+    card.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft
+  );
+}
+
 export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
   const viewportRef = useRef<HTMLUListElement | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const resumeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const pausedByUserRef = useRef(false);
   const pausedByInteractionRef = useRef(false);
   const hiddenRef = useRef(false);
   const offscreenRef = useRef(false);
   const reducedMotionRef = useRef(false);
   const compactRef = useRef(false);
-  const [isPaused, setIsPaused] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const clearTimer = useCallback(() => {
@@ -34,7 +38,6 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
   const canAutoPlay = useCallback(
     () =>
       compactRef.current &&
-      !pausedByUserRef.current &&
       !pausedByInteractionRef.current &&
       !hiddenRef.current &&
       !offscreenRef.current &&
@@ -51,10 +54,10 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
       const cards = Array.from(viewport.querySelectorAll<HTMLElement>('[data-carousel-card]'));
       if (cards.length <= 1) return;
       const current = cards.findIndex(
-        (card) => Math.abs(card.offsetLeft - viewport.scrollLeft) <= 4,
+        (card) => Math.abs(cardLeft(viewport, card) - viewport.scrollLeft) <= 4,
       );
       const next = current < 0 || current >= cards.length - 1 ? 0 : current + 1;
-      viewport.scrollTo({ left: cards[next]!.offsetLeft, behavior: 'smooth' });
+      viewport.scrollTo({ left: cardLeft(viewport, cards[next]!), behavior: 'smooth' });
       setActiveIndex(next);
     }, 3000);
   }, [canAutoPlay, clearTimer]);
@@ -130,7 +133,7 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
       if (!cards.length) return;
       const closest = cards.reduce(
         (best, card, index) => {
-          const distance = Math.abs(card.offsetLeft - viewport.scrollLeft);
+          const distance = Math.abs(cardLeft(viewport, card) - viewport.scrollLeft);
           return distance < best.distance ? { index, distance } : best;
         },
         { index: 0, distance: Number.POSITIVE_INFINITY },
@@ -141,13 +144,6 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
     viewport.addEventListener('scroll', updateActive, { passive: true });
     return () => viewport.removeEventListener('scroll', updateActive);
   }, []);
-
-  function togglePlayback() {
-    pausedByUserRef.current = !pausedByUserRef.current;
-    setIsPaused(pausedByUserRef.current);
-    if (pausedByUserRef.current) clearResume();
-    sync();
-  }
 
   return (
     <div className="offers-carousel">
@@ -160,12 +156,6 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
         onTouchStart={pauseTemporarily}
         onWheel={pauseTemporarily}
         onKeyDown={pauseTemporarily}
-        onMouseEnter={pauseTemporarily}
-        onMouseLeave={() => {
-          pausedByInteractionRef.current = false;
-          clearResume();
-          sync();
-        }}
       >
         {offers.map((offer, index) => (
           <li key={offer.id} data-carousel-card className="offers-carousel__card">
@@ -175,15 +165,6 @@ export function OffersCarousel({ offers }: { offers: OfferCardData[] }) {
       </ul>
 
       <div className="offers-carousel__controls">
-        <button
-          type="button"
-          className="offers-carousel__toggle"
-          onClick={togglePlayback}
-          aria-label={isPaused ? 'Reprendre le défilement' : 'Mettre le défilement en pause'}
-          aria-pressed={isPaused}
-        >
-          {isPaused ? 'Lecture' : 'Pause'}
-        </button>
         <div className="offers-carousel__dots" aria-hidden="true">
           {offers.map((offer, index) => (
             <span
