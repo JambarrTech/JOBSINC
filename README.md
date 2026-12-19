@@ -1,25 +1,77 @@
-# JobsInc - plateforme web
+﻿# JobsInc — plateforme web emploi & employabilité
 
-Application web JobsInc (emploi, employabilité, communauté) construite avec **Next.js 16 (App Router) + React 19 + TypeScript**.
+JobsInc est une application web full-stack pour connecter des candidats et des entreprises au Sénégal : publication d’offres, candidatures, activités d’employabilité et espace communautaire.
 
-Le projet est une application **full-stack** :
-- interface (Server/Client Components) dans `src/app` et `src/features` ;
-- API (Route Handlers) dans `src/app/api` ;
-- base PostgreSQL (Neon) via Prisma (`prisma/schema.prisma`, client généré dans `src/generated/prisma`) ;
-- authentification par session (cookie httpOnly, jeton hashé en base) avec rôles `CANDIDATE`, `COMPANY`, `ADMIN`.
+- **Stack** : Next.js 16 (App Router) + React 19 + TypeScript
+- **Base de données** : PostgreSQL (Neon) via Prisma
+- **Auth** : session cookie `httpOnly` (jeton hashé en base), rôles `CANDIDATE`, `COMPANY`, `ADMIN`
 
-## Démarrer
+## Fonctionnalités
 
-Prérequis : Node.js **>= 20.9** (voir `.nvmrc`, Node 22 recommandé) et une base PostgreSQL.
+### Espace public
+- **Accueil** (`/`) : hero, recherche d’offres, carrousel des dernières offres publiées (9 plus récentes), mise en avant des activités, étapes « Comment ça marche », chiffres clés, partenaires et FAQ.
+- **Carrousel « Dernières offres »** : 1 carte sur mobile, 2 sur tablette, 3 sur desktop ; défilement automatique toutes les 4 s (pause sur interaction/survol, reprise après 6 s), pause si onglet masqué ou section hors écran, respect de `prefers-reduced-motion`, navigation par flèches et points, lien « Voir plus » vers la liste complète.
+- **Offres** (`/offres`) : liste des offres publiées avec filtres (`q`, ville, type de contrat : emploi/stage/alternance/freelance).
+- **Détail d’une offre** (`/offres/[id]`) : description, profil recherché, conditions, salaire, date limite, informations entreprise, badge « Entreprise vérifiée » (NINEA contrôlé). Un candidat connecté peut postuler avec lettre de motivation ; le statut de candidature est affiché.
+- **Employabilité** (`/employabilite`) : liste des activités publiées (atelier, formation, job dating, hackathon), filtre par type, inscription d’un candidat connecté, CTA de publication pour les entreprises.
+- **Communauté** (`/communaute`) : publications (forum, projet, question, hackathon), filtre par catégorie, hackathons à venir, accès à la création de publication selon le rôle.
+- **Entreprises** (`/entreprises`) : page de présentation du recrutement côté entreprise (bénéfices, étapes, tarifs/FAQ, CTA).
+- **Authentification** : inscription candidat ou entreprise (`/inscription`), connexion (`/connexion`), mot de passe oublié / réinitialisation (`/mot-de-passe-oublie`, `/reinitialiser-mot-de-passe`), page d’attente après inscription entreprise (`/inscription/en-attente`).
+
+### Espace candidat (protégé, rôle `CANDIDATE`)
+- Tableau de bord (`/candidat`) : suivi des candidatures et des inscriptions aux activités.
+- Profil (`/candidat/profil`) : informations personnelles/profil candidat (nom, téléphone, ville, titre, bio, compétences, CV URL).
+- Publication (`/candidat/nouvelle-publication`) : créer une publication communauté.
+
+### Espace entreprise (protégé, rôle `COMPANY` vérifiée)
+- Tableau de bord (`/entreprise`).
+- Publier une offre (`/entreprise/publier-offre`).
+- Publier une activité (`/entreprise/publier-activite`).
+- Gérer les candidatures reçues (`/entreprise/candidatures`) et consulter le profil candidat.
+- Publier dans la communauté (`/entreprise/nouvelle-publication`).
+- L’inscription entreprise collecte les informations légales (NINEA, RCCM, secteur, etc.). Le compte entreprise est utilisable pour les actions recruteur après validation admin.
+
+### Back-office admin (protégé, rôle `ADMIN`)
+- Connexion admin dédiée (`/admin/connexion`).
+- Dashboard (`/admin`).
+- Validation des entreprises / dossier NINEA (`/admin/entreprises`, `/admin/entreprises/dossier`).
+- Gestion des utilisateurs (`/admin/utilisateurs`).
+- Modération des offres (`/admin/offres`).
+- Modération de la communauté (`/admin/communaute`).
+- Paramètres (`/admin/parametres`).
+
+## Démarrage
+
+### Prérequis
+- Node.js **>= 20.9** (voir `.nvmrc`, Node 22 recommandé)
+- Une base PostgreSQL (Neon recommandé)
+
+### Installation
 
 ```bash
 npm ci
-cp .env.example .env.local   # puis renseigner DATABASE_URL / DATABASE_URL_UNPOOLED
+cp .env.example .env.local   # renseigner les variables
 npx prisma generate
 npm run dev                  # http://localhost:3000
 ```
 
-Scripts utiles :
+> Évitez de placer le projet dans un dossier synchronisé (OneDrive/Dropbox) : cela peut verrouiller `.next`/`node_modules` sous Windows. Ne lancez pas `next build` pendant qu’un `next dev` tourne sur le même dossier.
+
+## Variables d’environnement
+
+Voir `.env.example` :
+
+```env
+DATABASE_URL="postgresql://...pooler..."
+DATABASE_URL_UNPOOLED="postgresql://...direct..."
+# NEXT_PUBLIC_APP_URL="http://localhost:3000"
+```
+
+- `DATABASE_URL` : connexion PostgreSQL (pooler recommandé en production).
+- `DATABASE_URL_UNPOOLED` : connexion directe (migrations Prisma).
+- `NEXT_PUBLIC_APP_URL` : URL publique (utile pour les liens de réinitialisation de mot de passe).
+
+## Scripts
 
 ```bash
 npm run dev          # serveur de développement
@@ -27,79 +79,88 @@ npm run build        # build de production
 npm start            # serveur de production
 npm run lint         # ESLint
 npm run typecheck    # TypeScript (tsc --noEmit)
-npm run test         # tests (node --test + tsx)
+npm run test         # tests unitaires (node --test + tsx)
+npm run test:watch   # tests en watch
 npm run format       # formatage Prettier (src)
 npm run format:check # vérification du formatage
 npm run check        # lint + typecheck + test + build
 ```
 
-> Évitez de placer le projet dans un dossier synchronisé (OneDrive/Dropbox) : cela peut verrouiller `.next`/`node_modules` sous Windows. Ne lancez pas `next build` pendant qu'un `next dev` tourne sur le même dossier.
-
-## Configuration (env)
-
-Voir `.env.example` :
-
-- `DATABASE_URL` : connexion PostgreSQL (pooler Neon recommandé en prod).
-- `DATABASE_URL_UNPOOLED` : connexion directe (migrations Prisma).
-- `NEXT_PUBLIC_APP_URL` (optionnel) : URL publique (liens de réinitialisation de mot de passe).
-
 ## Architecture
 
-```
+```text
 src/
-  app/                       Routes (fines : metadata + composition)
-    (home)/                  /                    (accueil public)
-    (visitor)/               pages publiques (offres, employabilité, communauté, auth)
-    candidat/                espace candidat      (protégé, rôle CANDIDATE)
-    entreprise/              espace entreprise    (protégé, rôle COMPANY vérifié)
-    admin/                   back-office admin    (protégé, rôle ADMIN) + /admin/connexion
-    api/                     Route Handlers (auth, offers, applications, posts, activities, profile, admin)
-  features/<domaine>/        Vues métier (pages/composants par domaine)
+  app/                       Routes App Router (composition fine)
+    (home)/                  Accueil public
+    (visitor)/               Pages publiques (offres, employabilité, communauté, auth, etc.)
+    candidat/                Espace candidat
+    entreprise/              Espace entreprise
+    admin/                   Back-office admin + /admin/connexion
+    api/                     Route Handlers
+  features/<domaine>/        UI métier par domaine (pages/composants)
   components/
     ui/                      Composants UI réutilisables
-    layout/                  En-têtes, pieds de page, shells, sidebars
+    layout/                  Header, footer, shells, sidebars
   lib/
     routes.ts                Routes centralisées
     navigation.ts            Menus / état actif
-    auth/                    Session, guards, tokens, types
+    auth/                    Session, guards, hash tokens/mots de passe
     api/                     Helpers API (réponses, CSRF/origin, rate limit, erreurs)
     validation/              Schémas Zod
     db.ts                    Client Prisma
+    format.ts                Formatage (dates, libellés, initiales)
   styles/                    tokens.css, base.css, components.css, layout.css
-  proxy.ts                   Garde de premier niveau (cookie de session sur espaces privés)
+  proxy.ts                   Garde de premier niveau (cookie de session)
 prisma/
   schema.prisma              Modèle de données
 ```
 
 Principes :
-- **Routes centralisées** dans `src/lib/routes.ts` (liens/pages/API cohérents).
-- **Garde d'accès** côté serveur : proxy (présence cookie) + layouts (`requireUser`) + API (`requireApiSession` / `requireVerifiedCompany`).
-- **Validation** des entrées API avec Zod ; mutations protégées par vérification d'origine (same-origin) et rate limiting.
-- **Design tokens** via variables CSS (`src/styles/tokens.css`).
+- **Routes centralisées** dans `src/lib/routes.ts`.
+- **Protection en profondeur** : `src/proxy.ts` (présence cookie) + layouts serveur (`requireUser`) + API (`requireApiSession` / `requireVerifiedCompany`).
+- **Validation** des entrées API avec Zod.
+- **Mutations API** protégées par contrôle d’origine (same-origin) et rate limiting.
+- **Styles** pilotés par variables CSS (`src/styles/tokens.css`).
 
-## Domaines fonctionnels
+## Modèle de données (aperçu)
 
-- **Public** : accueil, liste/détail d'offres, employabilité, communauté, inscription/connexion, réinitialisation de mot de passe.
-- **Candidat** : tableau de bord, candidatures, activités, profil, publication.
-- **Entreprise** : inscription avec NINEA (dossier en attente puis vérifié par l'admin), publication d'offres/activités, suivi des candidatures.
-- **Admin** : validation des entreprises, gestion utilisateurs/offres/activités, modération communauté, paramètres.
+Entités principales (Prisma) :
+- `User` : compte, rôle (`CANDIDATE`/`COMPANY`/`ADMIN`), statut, profil candidat.
+- `Company` : entreprise liée à un owner, NINEA/RCCM, statut de vérification (`PENDING`/`VERIFIED`/`REJECTED`).
+- `Offer` : offre publiée par une entreprise (type, ville, description, profil, conditions, salaire, date limite, statut).
+- `Application` : candidature candidat ↔ offre (statut `SENT`/`REVIEWING`/`INTERVIEW`/`HIRED`/`REJECTED`, unique par offre+candidat).
+- `Activity` / `ActivityRegistration` : activité d’employabilité et inscriptions.
+- `Post` : publication communauté (catégorie/statut/modération).
+- `Session` / `PasswordResetToken` : sessions et réinitialisation de mot de passe (jetons hashés).
 
-## Sécurité (état actuel)
+## API (aperçu)
 
-- Sessions httpOnly (hash SHA-256 en base, expiration, révocation), mots de passe hashés (`bcryptjs`).
-- Contrôles de rôle/statut côté serveur (middleware + layouts + API).
+- **Auth** : `POST /api/auth/signup`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/session`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`
+- **Offres** : `GET/POST /api/offers`, `GET/PATCH/DELETE /api/offers/[id]`, `POST /api/offers/[id]/apply`
+- **Candidatures** : `PATCH /api/applications/[id]` (mise à jour statut côté entreprise)
+- **Profil** : `PATCH /api/profile`
+- **Activités** : `GET/POST /api/activities`, `POST /api/activities/[id]/register`
+- **Communauté** : `GET/POST /api/posts`
+- **Admin** : `PATCH/DELETE /api/admin/companies/[id]`, `/api/admin/users/[id]`, `/api/admin/offers/[id]`, `/api/admin/posts/[id]`, `/api/admin/activities/[id]`
+
+## Sécurité
+
+- Sessions `httpOnly` (hash SHA-256 en base, expiration, révocation), mots de passe hashés (`bcryptjs`).
+- Contrôles d’accès serveur (proxy + layouts + handlers API) selon rôle/statut.
+- Vérification same-origin sur les mutations et rate limiting.
 - En-têtes de sécurité dans `next.config.mjs` (CSP, HSTS en production, X-Frame-Options, nosniff, Referrer/Permissions-Policy).
-- Mutations API : contrôle same-origin + rate limiting ; réponses sensibles en `no-store`.
-- La CSP autorise encore `'unsafe-inline'` (scripts/styles inline Next.js) : à durcir (nonce) avant exposition production à fort risque.
+- Réponses sensibles en `no-store`.
+
+> Note : la CSP autorise encore `'unsafe-inline'` (scripts/styles inline Next.js). Pour une exposition production à fort risque, prévoir un durcissement (nonce).
 
 ## Qualité
 
 - CI GitHub Actions (`.github/workflows/ci.yml`) : lint, format check, typecheck, tests, build.
-- `npm run check` exécute lint + typecheck + test + build en local.
-- Tests unitaires Node (`node --test` + `tsx`) sur les utilitaires critiques (format, routes, validation, helpers API).
+- `npm run check` exécute la vérification complète en local.
+- Tests unitaires Node (`node --test` + `tsx`) sur utilitaires critiques (format, routes, validation, helpers API/sécurité).
 
-## Notes
+## Notes de développement
 
-- Le détail d'une offre est servi par la route dynamique `/offres/[id]`.
-- Le client Prisma est généré dans `src/generated/prisma`.
-- Le rate limit API est en mémoire (adapté à une instance Node unique) ; prévoir un store partagé (Redis) pour du multi-instance.
+- Le client Prisma est généré dans `src/generated/prisma` (`npx prisma generate`).
+- Le rate limit API est en mémoire (adapté à une instance) ; prévoir un store partagé (ex. Redis) pour du multi-instance.
+- Le détail d’offre est servi par la route dynamique `/offres/[id]`.
